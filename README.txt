@@ -15,4 +15,4 @@ Install:
 - Desktop (Chrome/Edge): install icon in the address bar.
 
 After the first visit it works offline. Progress levels are saved on that device and browser only.
-To update: change files and bump CACHE in sw.js (learning-map-v2 -> v3).
+To update: change files and bump CACHE in sw.js (learning-map-v3 -> v4).

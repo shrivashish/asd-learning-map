@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Autism Learning Map: Tile Guides</title>
-<meta name="claude:search" content="A printable guide for parents with one A4 page per skill tile from a 54-skill autism learning map. Each page explains the skill, how to check it, step-by-step ways to build it with examples, how to fit it into the daily routine, and what to do if it is hard. Similar to a parent coaching handbook or skill worksheet set.">
+<meta name="claude:search" content="A printable guide for parents with one A4 page per skill tile from a 54-skill autism learning map. Each page explains the skill, how to check it, step-by-step ways to build it with examples, how to fit it into the daily routine, and what to do if it is hard. Similar to a parent coaching handbook or skill worksheet set. Also includes a tap-to-open sensory behaviour guide.">
 <style>
 :root{--bg:#eef1f5;--fg:#1d2430;--mut:#596273;--card:#fff;--line:#d9dee7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--fg:#e8ebf1;--mut:#9ca5b5;--card:#1d222b;--line:#333a47}}
@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Avenir Next","
 .wrap{max-width:900px;margin:0 auto}
 h1{font:700 1.8rem/1.15 Georgia,"Times New Roman",serif;margin:22px 0 6px}
 a{color:inherit}.mut{color:var(--mut)}
-.nav{display:flex;gap:14px;margin:14px 0;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;font-weight:600}
 .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
 .row h2{font:700 1.05rem Georgia,serif;margin:0 0 8px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
@@ -33,9 +33,9 @@ a{color:inherit}.mut{color:var(--mut)}
 .sec h3{font:700 10.6pt Georgia,serif;margin:0 0 1.2mm;color:var(--st);border-bottom:1px solid var(--ed);padding-bottom:.8mm}
 .sec p{margin:0 0 1.2mm}
 .ck p b{color:var(--st)}
-ol{margin:0;padding:0;list-style:none;counter-reset:s}
-ol li{counter-increment:s;position:relative;padding-left:6mm;margin-bottom:1.5mm}
-ol li::before{content:counter(s);position:absolute;left:0;top:.3mm;width:4.4mm;height:4.4mm;border-radius:50%;background:var(--st);color:#fff;font:700 7.4pt/4.4mm sans-serif;text-align:center}
+.paper ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.paper ol li{counter-increment:s;position:relative;padding-left:6mm;margin-bottom:1.5mm}
+.paper ol li::before{content:counter(s);position:absolute;left:0;top:.3mm;width:4.4mm;height:4.4mm;border-radius:50%;background:var(--st);color:#fff;font:700 7.4pt/4.4mm sans-serif;text-align:center}
 .ex{background:var(--tint);border-radius:2.5mm;padding:2mm 3mm}
 .ex p{margin:0 0 1mm}.ex p:last-child{margin:0}
 .rt{display:grid;grid-template-columns:17mm 1fr;gap:.8mm 2mm}
@@ -53,6 +53,20 @@ ol li::before{content:counter(s);position:absolute;left:0;top:.3mm;width:4.4mm;h
 .lvs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .lvs button{font:inherit;font-size:.85rem;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
 .lvs button.on{background:#1e8c3c;border-color:#1e8c3c;color:#fff}
+.sg{--scard:#fff;--sink:#17323a;--smute:#4d666d;--hand:#f6c453;--mouth:#ef8a7a;--move:#72c3a5;--sense:#8fb4e8;--day:#c3a6e0;--school:#d9d27a;color:var(--sink);max-width:760px;margin:0 auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sg{--scard:#1b282c;--sink:#e8f1f2;--smute:#a9c0c5}}
+:root[data-theme="dark"] .sg{--scard:#1b282c;--sink:#e8f1f2;--smute:#a9c0c5}
+.sg h1{font:700 1.7rem/1.2 Georgia,"Times New Roman",serif;margin:12px 0 6px}
+.sg p{margin:0 0 12px;color:var(--smute)}
+.sg .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.sg button{font:inherit;cursor:pointer}.sg button:focus-visible{outline:3px solid var(--sink);outline-offset:2px}
+.sg .tile{min-height:92px;border:0;border-radius:14px;padding:12px;text-align:left;font-weight:700;color:#14282e;display:flex;align-items:flex-end}
+.sg dialog{background:var(--scard);color:var(--sink);border:0;border-radius:16px;width:min(600px,94vw);max-height:85vh;padding:0}
+.sg dialog::backdrop{background:#000a}
+.sg header{position:sticky;top:0;padding:14px 16px;color:#14282e;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.sg h2{margin:0;font-size:1.25rem}.sg h3{font-size:1rem;margin:16px 0 4px}
+.sg #sg-body{padding:0 16px 18px}.sg ul,.sg ol{margin:0;padding-left:20px}
+.sg .x,.sg .rel{border:1px solid currentColor;background:transparent;color:inherit;border-radius:20px;padding:5px 12px}.sg .rel{margin:0 6px 6px 0}
 @media (max-width:700px){.two{grid-template-columns:1fr}.paper{min-height:0;padding:16px}.hd{flex-wrap:wrap}.tag{margin-left:0;text-align:left}}
 @media print{
 @page{size:A4;margin:0}
@@ -247,7 +261,7 @@ function prog(id){const L=["Not yet","Full help","Some help","Familiar places","
  return h+'</div>'}
 app.addEventListener("click",ev=>{const b=ev.target.closest("[data-lv]");if(!b)return;P[b.dataset.id]=+b.dataset.lv;save();render()});
 function index(){
- let h='<h1>Tile guides</h1><p class="mut">One A4 page per skill: what it is, how to check it, how to build it, daily routine, and what to do if it is hard. Tap any tile. Colours show progress: a solid fill is done enough, a thick outline is ready to start, and a dashed outline needs earlier skills first. REG-1 and COM-1 have full guides; the other tiles use a shorter guide with the same layout.</p><div class="nav"><a href="#all">See all pages together</a></div>';
+ let h='<h1>Tile guides</h1><p class="mut">One A4 page per skill: what it is, how to check it, how to build it, daily routine, and what to do if it is hard. Tap any tile. Colours show progress: a solid fill is done enough, a thick outline is ready to start, and a dashed outline needs earlier skills first. REG-1 and COM-1 have full guides; the other tiles use a shorter guide with the same layout.</p><div class="nav"><a href="#all">See all pages together</a><a href="#sensory-guide">Sensory behaviour guide</a></div><div class="row" style="--h:200"><h2>Sensory behaviour guide</h2><p class="mut" style="margin:0 0 8px">What is my child telling me? Tap a behaviour to see why it may happen, what to do in the moment, everyday ideas, what to avoid and when to get help.</p><a class="chip" href="#sensory-guide"><b>?</b>Open the guide</a></div>';
  AR.forEach(a=>{h+='<div class="row" style="--h:'+a[1]+'"><h2>'+a[0]+': '+a[2]+'</h2><div class="chips">';
   a[3].split("|").forEach((t,i)=>{const id=a[0]+"-"+(i+1);const ok=1;
    h+=ok?'<a class="chip '+cls(id)+'" href="#'+id.toLowerCase()+'"><b>'+(i+1)+'</b>'+t+'</a>':'<span class="chip soon"><b>'+(i+1)+'</b>'+t+'</span>'});
@@ -269,10 +283,119 @@ function paper(id){
  return h}
 function render(){
  const k=(location.hash||"").slice(1).toUpperCase();let h;
+ if(k==="SENSORY-GUIDE"){app.innerHTML=sgHTML();sgInit();window.scrollTo(0,0);return}
  if(k==="ALL"){h='<div class="nav noprint"><a href="#">Back to all tiles</a></div>'+IDS.map(paper).join("")}
- else if(IDS.includes(k)){const ids=IDS,i=ids.indexOf(k);h='<div class="nav noprint"><a href="#">All tiles</a>'+(i>0?'<a href="#'+ids[i-1].toLowerCase()+'">Previous</a>':'')+(i<ids.length-1?'<a href="#'+ids[i+1].toLowerCase()+'">Next</a>':'')+'</div>'+prog(k)+paper(k)}
+ else if(IDS.includes(k)){const ids=IDS,i=ids.indexOf(k);h='<div class="nav noprint"><a href="#">All tiles</a><a href="#sensory-guide">Sensory guide</a>'+(i>0?'<a href="#'+ids[i-1].toLowerCase()+'">Previous</a>':'')+(i<ids.length-1?'<a href="#'+ids[i+1].toLowerCase()+'">Next</a>':'')+'</div>'+prog(k)+paper(k)}
  else h=index();
  app.innerHTML=h;window.scrollTo(0,0)}
+function sgHTML(){return '<div class="nav noprint"><a href="#">All tiles</a></div><div class="sg"><h1>What is my child telling me?</h1><p>Tap a behaviour. These are possible reasons, not a diagnosis, and every child is different.</p><p>A sudden change can mean pain or illness, so see a doctor.</p><div id="sg-grid"></div><dialog id="sg-d"><header id="sg-h"><h2 id="sg-t"></h2><button class="x" onclick="document.getElementById(\'sg-d\').close()">Close</button></header><div id="sg-body"></div></dialog></div>'}
+function sgInit(){
+// name, colour, why, now, daily, avoid, help, related
+const B=[
+["Pinching","hand","May seek strong feeling in the fingers, or show frustration, pain or a wish to escape.","Calmly block or move the hand. Offer putty. Use few words.","Fidget toys, clay, carrying, pushing and pulling.","Scolding or pinching back.","Skin is broken, others are often hurt, or it suddenly increases.",[1,11]],
+["Biting","mouth","May seek pressure in the jaw, or be overloaded or unable to say what is wrong.","Move others to safety. Offer a safe chew. Lower noise and demands.","Crunchy or chewy food that suits their chewing ability; blowing bubbles.","Biting back, or putting anything bitter or spicy in the mouth.","A bite breaks skin, or there may be tooth or mouth pain.",[2,0]],
+["Chewing clothes or objects","mouth","May help them focus or calm, or be linked to teething or anxiety.","Swap the item for a safe chew.","Offer the chew before hard tasks. Check it often for damage.","Small or breakable items. Cords worn round the neck without a safety clasp.","They swallow non-food things. A swallowed battery or magnet is an emergency: call at once.",[1,9]],
+["Head banging","move","May be strong sensory seeking, distress, communication or pain (ear, tooth, head).","Put a cushion or your hand between head and surface. Stay calm and close.","Offer rocking, firm hugs if liked, and a soft quiet space.","Shaking or forcefully holding the child.","Always discuss with a doctor. Get emergency care after a hard knock with vomiting, unusual sleepiness, a fit or passing out.",[11,0]],
+["Hand flapping","move","Often shows excitement or helps with self-calming.","If it is safe, let it be.","Notice what brings it on. Leave time for movement.","Stopping it just because it looks different.","It causes injury, or is new and they seem unaware during it (could be a seizure).",[6,11]],
+["Covering ears","sense","Sounds may feel painfully loud.","Move away from the noise or turn it off.","Warn before loud sounds, use a quiet corner, try ear defenders for noisy places.","Forcing them to stay. Wearing defenders all day without advice.","Get hearing and ears checked.",[11,13]],
+["Always moving","move","May need movement to stay alert and pay attention.","Give a movement job: carry books, wall push-ups.","Movement breaks before sitting tasks; let them stand or fidget.","Removing playtime as a punishment.","It badly affects learning, sleep or safety.",[7,12]],
+["Crashing and jumping","move","May seek deep pressure and body feedback.","Point to a safe crash spot: cushions on a clear floor.","Trampoline with supervision, animal walks, pushing a laundry basket.","Jumping near stairs, windows or hard furniture.","Injuries happen often or pain does not seem to register.",[6,3]],
+["Avoiding touch","sense","Light or unexpected touch may feel unpleasant.","Stop and give space.","Approach from the front, ask first, let them stand at the end of a line.","Forcing hugs or kisses.","It stops them washing or dressing, or is a sudden new fear of a person or place (speak to a doctor or child protection service).",[10,5]],
+["Picky eating","mouth","Texture, smell or taste may overwhelm; chewing or tummy problems can add to it.","Keep a safe food on the plate. No pressure.","Let them touch, smell and help prepare new foods.","Forcing or tricking them to eat.","Weight loss, choking, gagging often, very few foods or drinking very little.",[2,10]],
+["Hair, teeth and nail care","day","Touch, taste, sound or past discomfort can make care distressing.","Pause, explain the next step, count down.","Soft brush, mild toothpaste, detangler, picture steps, let them help.","Pinning them down for routine care.","Tooth pain, sores, or care is becoming impossible.",[8,9]],
+["Meltdowns","day","Overload: too much noise, change, demand or tiredness. It is not a planned tantrum.","Keep everyone safe, reduce noise and talk, stay nearby and wait.","Picture timetable, warnings before changes, a calm space. Note triggers.","Arguing, punishing or lots of questions.","Anyone is at risk of harm, or meltdowns are getting longer or more frequent.",[5,13]],
+["Trouble sleeping","day","May struggle to settle; worry, screens, noise or tummy pain can play a part.","Keep lights low and your voice quiet.","Same bedtime routine, screens off an hour before, comfortable bedding.","Weighted blankets without professional advice; anything covering the face.","Poor sleep lasts weeks, or there is snoring or pauses in breathing.",[11,6]],
+["Running away","day","May be escaping overload or heading to something they love.","Follow at once and check water and roads first. Call emergency services if missing.","Door alarms or high locks (keep a fire exit plan), ID band, practise “stop”.","Assuming they understand danger.","Ask school and a professional for a written safety plan.",[11,5]],
+['Spinning and fast movement',0,'May crave strong movement input.','Offer a safer option and stop before they get overwhelmed.','Supervised swinging, jumping, dancing.','Forcing or long, fast spinning.','Falls, sickness, or spells where they seem unaware.',[6,7]],
+['Fear of swings, heights, stairs or lifts',0,'Movement or leaving the ground may feel unsafe.','Stop and let them hold you or a rail.','Small steps at their pace, feet supported.','Lifting or pushing them without warning.','Fear is new, or balance suddenly worsens.',[16,19]],
+['Clumsiness or floppy posture',0,'May have weaker body awareness, balance or muscle strength.','Slow down and make space.','Climbing, pushing, carrying, supportive seating.','Teasing or rushing.','See a doctor or therapist; urgently if skills are lost or it starts suddenly.',[17,44]],
+['Toe walking',0,'May be habit, sensory preference or tight muscles.','No need to nag.','Barefoot play on varied ground if comfortable, squatting games.','Forcing heels down.','Have a doctor check it, especially if on one side, painful or new.',[16]],
+['Rocking or chair tipping',0,'May help calm or concentrate.','Offer a safer way to move.','Rocking chair, movement breaks, stable seat.','Pulling the chair or scolding.','It causes injury.',[6,41]],
+['Car sickness',0,'Balance and vision signals may not match.','Stop for fresh air.','Look far ahead, avoid screens, light snack.','Giving medicine without pharmacist advice.','Frequent vomiting, headaches or dizziness outside the car.',[15]],
+['Upset by clothes, seams or shoes',1,'Some textures or tightness may feel painful.','Let them change if possible.','Soft, tagless, washed clothes; offer two choices.','Forcing uncomfortable items.','Check skin and feet for sores or a poor fit.',[8]],
+['Avoiding messy play',1,'Wet or sticky textures may feel unpleasant.','Offer a cloth straight away.','Start with dry textures and tools; watching counts.','Pushing their hands into things.','It limits eating or self-care.',[8,9]],
+['Touching everything',1,'May seek information or feeling through touch.','Give them something to hold.','Texture box without small parts, “touching” jobs.','Smacking hands.','Danger from heat, sharp items or chemicals is not noticed.',[24]],
+['Seeking tight spaces or heavy blankets',1,'Pressure and enclosure may feel calming.','Allow a safe retreat.','Den with cushions, open airflow.','Covering the face, wrapping them so they cannot get out, weights without OT advice.','They often need to hide from distress.',[11,13]],
+['Not seeming to feel pain',1,'Pain may be felt or shown differently.','Check the body carefully after knocks.','Daily skin check, test bath water temperature.','Assuming no crying means no injury.','Limping, swelling, burns or unexplained injuries: see a doctor promptly.',[3,7]],
+['Picking skin or pulling hair',1,'May relate to stress, itch, boredom or sensation.','Gently occupy the hands.','Fidgets, short nails, note triggers.','Shaming.','Sores, bald patches or swallowing hair: see a doctor.',[0]],
+['Making constant noises',2,'May self-calm, block other noise or communicate.','Lower background noise.','Singing games, quiet space.','Repeatedly shushing.','New involuntary sounds, or signs of distress.',[5,4]],
+['Loud TV or music',2,'May seek sound, or not hear well.','Lower it with a warning.','Set a volume limit; active music play.','Loud headphones.','Always check hearing.',[26]],
+['Bothered by bright or busy places',2,'Too much to look at or process.','Move somewhere calmer.','Cap or sunglasses, short visits, less clutter.','Staying until they break down.','Squinting, eye pain or headaches: check eyes.',[36,11]],
+['Watching spinning things or lining up toys',2,'Predictable patterns may be enjoyable or calming.','Let it be; join in.','Warn before stopping.','Disrupting the line without need.','Staring spells you cannot interrupt.',[4,37]],
+['Smelling objects or people',2,'May use smell to explore or feel safe.','Offer a safe item to smell.','Smell games; teach asking first.','Leaving chemicals within reach.','They sniff fumes or chemicals.',[22]],
+['Drooling',3,'May relate to mouth control, awareness, teeth or a blocked nose.','Gently prompt a swallow.','Straws and blowing games if safe.','Embarrassing them.','New drooling with breathing or swallowing trouble is an emergency.',[33]],
+['Licking objects',3,'May explore or seek mouth sensation.','Redirect to a safe chew.','Varied safe textures, clean surfaces.','Bitter substances.','Licking paint, soil or chemicals: get medical advice.',[2]],
+['Grinding teeth',3,'May be sensory, stress, sleep or pain.','Offer a safe chew while awake.','Calm bedtime.','Using adult mouth guards.','See a dentist.',[2,12]],
+['Overfilling mouth or eating very fast',3,'May not sense food well in the mouth, or feel anxious or hungry.','Stay calm and sit with them.','Small portions at a time, supervised meals.','Sweeping fingers blindly in the mouth.','Coughing or choking at meals: ask for a swallowing assessment.',[9]],
+['Holding in or toilet accidents',3,'May miss body signals, dislike the toilet, or be constipated.','Clean up without fuss.','Regular sits, foot stool, quieter toilet.','Punishing or limiting drinks.','See a doctor for constipation, pain or new accidents.',[37]],
+['Distress in crowds, shops or restaurants',4,'Noise, smells, light and touch add up.','Leave or take a break.','Visit at quiet times with a plan and a job.','Long surprise trips.','They bolt or panic.',[28,13]],
+['Difficulty with change or transitions',4,'Not knowing what comes next can cause worry.','Give time and show what is next.','Picture timetable, timer, “first, then”.','Sudden switches.','It stops daily life.',[11]],
+['Invading space or rough play',4,'May not judge distance or force, or seek pressure.','Stop the game calmly and show another.','Heavy work, visual space markers.','Labelling them as bad.','Others are often hurt.',[0,7]],
+['Avoiding eye contact',4,'Looking and listening together may be too much.','Accept side-by-side talk.','Share an activity.','Demanding “look at me”.','Sudden loss of social response or skills.',[5]],
+['Very hard to calm',4,'Overload, pain, tiredness or being unable to explain.','Reduce input and stay close, quietly.','Practise calming choices when they are relaxed.','Talking a lot.','Unusual crying may mean pain or illness: see a doctor.',[11,3]],
+['Trouble at desk or circle time',5,'Sitting, listening and nearby bodies may be a lot.','Allow a short movement break.','Edge seat, fidget, shorter sessions.','Keeping them in from break.','It persists despite changes: meet school.',[6]],
+['Difficulty waiting in line',5,'Bumps, noise and unclear waiting time.','Move them to the front or end.','Countdown, job to do.','Crowding them.','It often leads to hitting or bolting.',[8,37]],
+['Distress with writing',5,'Hand control, posture or vision may make it hard.','Pause and reduce the amount.','Short tasks, pencil grip, typing option.','Extra lines as punishment.','Ask for an OT and eye check.',[16]],
+['Pressing too hard or breaking things',5,'May not sense how much force is used.','Show “gentle” without blame.','Putty, squeezing and carrying games.','Angry reactions.','Force is causing injuries.',[38]]];
+const g=document.getElementById('sg-grid'),d=document.getElementById('sg-d');
+function show(i){const b=B[i];t.textContent=b[0];h.style.background=`var(--${b[1]})`;
+const s=['Why it may happen','What to do in the moment','Everyday ideas','What to avoid','When to get help'];
+document.getElementById('sg-body').innerHTML=s.map((x,n)=>`<h3>${x}</h3><div>${b[n+2]}</div>`).join('')+'<h3>Step-by-step plan</h3><ol>'+S[i].split('|').map(x=>`<li>${x}</li>`).join('')+'</ol><p>Try one plan for 2 weeks and note how often it happens, how long it lasts and what came before. Keep what helps; stop anything that upsets your child.</p><h3>Related</h3>'+b[7].map(r=>`<button class="rel" onclick="sgShow(${r})">${B[r][0]}</button>`).join('');
+if(!d.open)d.showModal();d.scrollTop=0}
+const t=document.getElementById('sg-t'),h=document.getElementById('sg-h');
+const S=[
+"Before known trigger times, do 5 minutes of squeezing putty or carrying.|Keep one pinchable fidget in a pocket.|At the first reach, hand it over and say “pinch this”.|Praise each use straight away.",
+"Note where and when bites happen.|Offer a crunchy snack or safe chew before those times.|Teach one card or sign for “stop” or “break”, practised when calm.|Stay within reach in risky moments.",
+"Choose a chew made for their age and chewing strength.|Clip it safely to clothing with a breakaway clip.|Each time, swap calmly: “chew this”.|Wash daily and bin it if torn.",
+"Film or note episodes to show the doctor.|Pad the usual spots.|Offer rocking or swinging before it usually starts.|Teach a way to say “hurts” or “help”.",
+"Ask if it causes harm or blocks learning. If not, leave it.|If hands are needed, offer a job such as squeezing a ball.|Explain to others that it is okay.",
+"List the hardest sounds.|Show a picture before noisy events.|Offer defenders for those events only.|Agree an exit card and quiet spot.",
+"Give 3 to 5 minutes of jumping or pushing before sitting.|Set a short sitting goal with a visual timer.|Follow it with a movement job.|Lengthen the goal slowly.",
+"Set up one crash corner with firm cushions.|Offer it at set times, such as after school.|Say “crash here” if they jump elsewhere.|Finish with a calm activity.",
+"Ask before touching: “hug or high five?”|Accept no.|Tell family and school.|Warn before necessary touch and count it down.",
+"Serve a tiny piece of new food beside a liked food.|Let them progress: look, touch, smell, lick, taste.|No pressure at any step.|Keep regular meal and snack times.",
+"Make a picture strip of the steps.|Let them hold the brush or comb first.|Count to 5, then pause.|Do a little each day and end on success.",
+"Write down triggers and early signs.|At early signs, cut noise and offer the calm space.|During it, use few words and keep them safe.|Afterwards rest first; do not lecture.",
+"Keep the same wake and bed times.|Run a picture routine: bath, pyjamas, book, bed.|Stop screens an hour before.|If you sit with them, move further away gradually.",
+"Secure doors and tell neighbours and school.|Give them ID with your number.|Practise “stop” as a game daily.|Start water safety lessons when possible.",
+"Offer jumping or swinging at set times.|Count down to the end.|Follow with pushing or carrying.|Stop if pale, sick or wild.",
+"Start with the smallest version, such as one step.|Let them choose when to try.|Hold a hand or rail.|Move on only when relaxed.",
+"Pick one skill, such as catching.|Break it into small steps.|Practise 5 minutes daily.|Use big, soft equipment first.",
+"Play heel walking or penguin walk games.|Try squats to pick up toys.|Note how often and ask a doctor or physio to check calves.",
+"Check the chair and foot support.|Offer a rocking chair or wobble cushion.|Set a “four legs down” picture cue.",
+"Seat them with a clear forward view.|Swap screens for audio.|Take breaks on long trips.|Carry wipes, water and a bag.",
+"Note which fabrics they accept.|Buy spares of those.|Introduce a new item for a few minutes during a fun activity.",
+"Start with dry rice alternatives that are not a choking risk, or brushes and tools.|Keep a towel visible.|Let them stop.|Build up slowly.",
+"Before shops, give them an item to hold.|Say “look with eyes” or “gentle hands”.|Give a safe texture break.",
+"Make an open den with cushions.|Agree it is a quiet zone.|Offer it before busy events.|Check on them regularly.",
+"Check skin at bath time.|Teach body parts and “hurt” pictures.|Set tap water to a safe temperature.|Tell school.",
+"Note when it happens.|Put a fidget where it happens.|Cover sore spots and keep nails short.|Praise busy hands.",
+"Set times and places for loud play.|Give a quiet alternative such as a chew or headphones.|Use a voice level picture.",
+"Agree a maximum volume mark.|Warn before turning down.|Book a hearing test.",
+"Go at quiet times.|Start with 5 minutes.|Offer cap or glasses.|Leave while it is still going well.",
+"Join the play beside them.|Add one small new idea.|Use a timer before tidying.",
+"Make two or three scent pots with mild, familiar smells.|Teach “ask first” for people.|Lock away chemicals.",
+"Check nose and teeth.|Play blowing games for a few minutes daily.|Use a private cue such as tapping your chin.",
+"Notice what they lick and when.|Offer a cold or textured safe item.|Say “chew this” and praise.",
+"Book a dental check.|Note day or night.|Lower stress before bed.",
+"Serve a few pieces at a time.|Use a small spoon.|Model “chew, swallow, sip”.|Always supervise.",
+"Sit after meals for a few minutes with feet supported.|Use a picture routine.|Praise sitting, not only results.|Keep a toilet diary for the doctor.",
+"Make a short picture list.|Give a job, such as finding apples.|Carry defenders.|Agree a “break” card.",
+"Show today in pictures.|Warn at 5 and 1 minutes.|Use “first shoes, then park”.|Show changes on the picture list.",
+"Mark space with a mat or arm length.|Practise gentle play when calm.|Give heavy work before playtime.",
+"Sit beside them.|Use their interest to talk.|Praise any way they show they are listening.",
+"Make a calm kit with chosen items.|Practise using it daily when happy.|At early signs, offer two choices only.",
+"Agree a seat away from doors.|Plan a break card.|Set 5 minute work blocks.|Review weekly with the teacher.",
+"Ask for first or last place.|Give a book bag to carry.|Practise turns in short games.",
+"Warm up with putty.|Write for 3 to 5 minutes.|Try a slanted surface.|Praise effort.",
+"Play “hard or soft” with putty.|Practise passing a paper cup without crushing it.|Praise gentle force."];
+const G=[['Movement','move'],['Touch and clothing','hand'],['Sound, sight and smell','sense'],['Mouth, eating and toilet','mouth'],['Social, emotions and sleep','day'],['School','school']],old=[4,3,3,0,0,2,0,0,1,3,1,4,4,4];
+B.forEach((b,i)=>{if(i<14)b[1]=old[i]});
+const grp=B.map(b=>b[1]);B.forEach(b=>b[1]=G[b[1]][1]);
+g.removeAttribute('id');g.innerHTML='';
+G.forEach((c,k)=>{const head=document.createElement('h3');head.textContent=c[0];const box=document.createElement('div');box.className='grid';g.append(head,box);B.forEach((b,i)=>{if(grp[i]!==k)return;const e=document.createElement('button');e.className='tile';e.style.background=`var(--${b[1]})`;e.textContent=b[0];e.onclick=()=>show(i);box.append(e)})});
+d.onclick=e=>{if(e.target===d)d.close()};
+window.sgShow=show}
 addEventListener("hashchange",render);render();
 </script><script>
 if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
