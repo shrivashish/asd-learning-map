@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Autism Learning Map: Tile Guides</title>
-<meta name="claude:search" content="A printable guide for parents with one A4 page per skill tile from a 54-skill autism learning map. Each page explains the skill, how to check it, step-by-step ways to build it with examples, how to fit it into the daily routine, and what to do if it is hard. Similar to a parent coaching handbook or skill worksheet set. Also includes a tap-to-open sensory behaviour guide.">
+<meta name="claude:search" content="A printable guide for parents with one A4 page per skill tile from a 54-skill autism learning map. Each page explains the skill, how to check it, step-by-step ways to build it with examples, how to fit it into the daily routine, and what to do if it is hard. Similar to a parent coaching handbook or skill worksheet set. Also includes a tap-to-open sensory behaviour guide. Each page links to ready-made questions for Google AI, Claude and Google search.">
 <style>
 :root{--bg:#eef1f5;--fg:#1d2430;--mut:#596273;--card:#fff;--line:#d9dee7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--fg:#e8ebf1;--mut:#9ca5b5;--card:#1d222b;--line:#333a47}}
@@ -67,6 +67,14 @@ a{color:inherit}.mut{color:var(--mut)}
 .sg h2{margin:0;font-size:1.25rem}.sg h3{font-size:1rem;margin:16px 0 4px}
 .sg #sg-body{padding:0 16px 18px}.sg ul,.sg ol{margin:0;padding-left:20px}
 .sg .x,.sg .rel{border:1px solid currentColor;background:transparent;color:inherit;border-radius:20px;padding:5px 12px}.sg .rel{margin:0 6px 6px 0}
+.ask{margin:4mm 0 0;padding:10px 12px;border:1.5px dashed currentColor;border-radius:12px}
+.sg .ask{margin:16px 0 4px}
+.ask p{margin:4px 0 0;font-size:.82rem;opacity:.85}
+.askb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.ab{display:inline-block;padding:8px 14px;border-radius:99px;font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid currentColor;color:inherit;background:transparent}
+.ab.g1{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.ab.c1{background:#b5532f;border-color:#b5532f;color:#fff}
+.ab:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 @media (max-width:700px){.two{grid-template-columns:1fr}.paper{min-height:0;padding:16px}.hd{flex-wrap:wrap}.tag{margin-left:0;text-align:left}}
 @media print{
 @page{size:A4;margin:0}
@@ -279,7 +287,7 @@ function paper(id){
  h+='<div class="sec"><h3>Fit it into the day</h3><div class="rt">'+t.rt.map(r=>'<b>'+r[0]+'</b><span>'+r[1]+'</span>').join("")+'</div></div>';
  h+='<div class="sec hard"><h3>If it is hard</h3>'+t.hard.map(r=>'<p><b>'+r[0]+'</b>'+r[1]+'</p>').join("")+'</div>';
  h+='<div class="sec"><h3>When to move on</h3><div class="go">'+t.go+'</div></div><div class="sec help"><b>Get extra help.</b> '+t.help+'</div></div></div>';
- h+='<div class="foot"><span>Support level (fill left to right): 1 full help, 2 some help, 3 familiar places, 4 any setting</span><span class="pc">'+'<i></i>'.repeat(4)+'</span></div><div class="foot" style="border:0;margin:0;padding:0"><span>Started: ____________ &nbsp; Notes: _____________________________________</span><span>General guidance, not medical advice</span></div></section>';
+ h+=askBlock(id,t)+'<div class="foot"><span>Support level (fill left to right): 1 full help, 2 some help, 3 familiar places, 4 any setting</span><span class="pc">'+'<i></i>'.repeat(4)+'</span></div><div class="foot" style="border:0;margin:0;padding:0"><span>Started: ____________ &nbsp; Notes: _____________________________________</span><span>General guidance, not medical advice</span></div></section>';
  return h}
 function render(){
  const k=(location.hash||"").slice(1).toUpperCase();let h;
@@ -288,6 +296,11 @@ function render(){
  else if(IDS.includes(k)){const ids=IDS,i=ids.indexOf(k);h='<div class="nav noprint"><a href="#">All tiles</a><a href="#sensory-guide">Sensory guide</a>'+(i>0?'<a href="#'+ids[i-1].toLowerCase()+'">Previous</a>':'')+(i<ids.length-1?'<a href="#'+ids[i+1].toLowerCase()+'">Next</a>':'')+'</div>'+prog(k)+paper(k)}
  else h=index();
  app.innerHTML=h;window.scrollTo(0,0)}
+function askLinks(q,label){const e=encodeURIComponent(q),a=' target="_blank" rel="noopener noreferrer" href="';
+ return '<div class="ask"><b>'+label+'</b><div class="askb"><a class="ab g1"'+a+'https://www.google.com/search?udm=50&amp;q='+e+'">Ask Google AI</a><a class="ab c1"'+a+'https://claude.ai/new?q='+e+'">Ask Claude</a><a class="ab"'+a+'https://www.google.com/search?q='+e+'">Google search</a></div><p>Opens in a new tab with the question already filled in. AI answers can be wrong or too general. Check with your therapist or doctor.</p></div>'}
+function askBlock(id,t){const g=t.what.split(". ")[0].replace(/\.$/,"");
+ return askLinks("My autistic child is working on this skill: “"+title(id)+"” ("+g.charAt(0).toLowerCase()+g.slice(1)+"). How can I help my child learn it? Please give simple steps, examples, daily routine ideas, and what to do if it is hard. Also tell me when to ask a therapist or doctor.","Learn more about this skill").replace('class="ask"','class="ask noprint"')}
+function sgLinks(name){return askLinks("My autistic child is showing this sensory behaviour: “"+name+"”. What are the possible sensory reasons, what can I do in the moment, what everyday ideas can help, what should I avoid, and when should I see a doctor?","Learn more about this behaviour")}
 function sgHTML(){return '<div class="nav noprint"><a href="#">All tiles</a></div><div class="sg"><h1>What is my child telling me?</h1><p>Tap a behaviour. These are possible reasons, not a diagnosis, and every child is different.</p><p>A sudden change can mean pain or illness, so see a doctor.</p><div id="sg-grid"></div><dialog id="sg-d"><header id="sg-h"><h2 id="sg-t"></h2><button class="x" onclick="document.getElementById(\'sg-d\').close()">Close</button></header><div id="sg-body"></div></dialog></div>'}
 function sgInit(){
 // name, colour, why, now, daily, avoid, help, related
@@ -341,7 +354,7 @@ const g=document.getElementById('sg-grid'),d=document.getElementById('sg-d');
 function show(i){const b=B[i];t.textContent=b[0];h.style.background=`var(--${b[1]})`;
 const s=['Why it may happen','What to do in the moment','Everyday ideas','What to avoid','When to get help'];
 document.getElementById('sg-body').innerHTML=s.map((x,n)=>`<h3>${x}</h3><div>${b[n+2]}</div>`).join('')+'<h3>Step-by-step plan</h3><ol>'+S[i].split('|').map(x=>`<li>${x}</li>`).join('')+'</ol><p>Try one plan for 2 weeks and note how often it happens, how long it lasts and what came before. Keep what helps; stop anything that upsets your child.</p><h3>Related</h3>'+b[7].map(r=>`<button class="rel" onclick="sgShow(${r})">${B[r][0]}</button>`).join('');
-if(!d.open)d.showModal();d.scrollTop=0}
+document.getElementById('sg-body').insertAdjacentHTML('beforeend',sgLinks(b[0]));if(!d.open)d.showModal();d.scrollTop=0}
 const t=document.getElementById('sg-t'),h=document.getElementById('sg-h');
 const S=[
 "Before known trigger times, do 5 minutes of squeezing putty or carrying.|Keep one pinchable fidget in a pocket.|At the first reach, hand it over and say “pinch this”.|Praise each use straight away.",
