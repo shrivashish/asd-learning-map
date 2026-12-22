@@ -75,12 +75,37 @@ a{color:inherit}.mut{color:var(--mut)}
 .ab.g1{background:#1a73e8;border-color:#1a73e8;color:#fff}
 .ab.c1{background:#b5532f;border-color:#b5532f;color:#fff}
 .ab:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* app bars */
+:root{--bar:#1e3a6e}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:20}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:21;background:var(--bar);color:#fff;margin:0 -12px 6px}
+.tbi{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:54px}
+.tbt{flex:1;min-width:0;text-align:center;line-height:1.2}
+.tbt b{display:block;font:700 1.02rem Georgia,"Times New Roman",serif}
+.tbt span{display:block;font-size:.78rem;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbb{font:inherit;min-width:42px;height:36px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;font-weight:700;padding:0 10px;font-size:.85rem}
+.botbar{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bar);color:#fff;display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(0,0,0,.22)}
+.botbar a{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;text-decoration:none;color:#fff;opacity:.78;font-size:.72rem;font-weight:600}
+.botbar a.on{background:rgba(255,255,255,.16);opacity:1}
+.botbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a:focus-visible,button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.tbb:focus-visible,.botbar a:focus-visible{outline-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;text-align:center}
+.stats b{display:block;font:700 1.6rem Georgia,serif}.stats span{font-size:.78rem;color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.bar{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:9px;text-decoration:none;font-size:.8rem;border:1.5px solid hsl(var(--h) 45% 55%);background:hsl(var(--h) 70% 94%);color:#1d2430}
+.bar i{font-style:normal;font-weight:700}.bar.done{background:hsl(var(--h) 55% 30%);color:#fff;border-color:transparent}
+.bar.started{background:hsl(var(--h) 85% 87%)}.bar.locked{opacity:.6;border-style:dashed;background:transparent;color:var(--fg)}
+.row ul{margin:0;padding-left:20px}.row li{margin:3px 0}
+.rbtn{font:inherit;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+@media (prefers-reduced-motion:no-preference){#app>*{animation:fi .18s ease-out}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
 @media (max-width:700px){.two{grid-template-columns:1fr}.paper{min-height:0;padding:16px}.hd{flex-wrap:wrap}.tag{margin-left:0;text-align:left}}
 @media print{
 @page{size:A4;margin:0}
 html,body{background:#fff!important;padding:0!important;margin:0!important}
 :root{padding:0!important}
-.noprint{display:none!important}
+.noprint{display:none!important}body::before{display:none}
 .paper{margin:0;width:210mm;height:297mm;min-height:0;box-shadow:none;border-radius:0;overflow:hidden;break-after:page;page-break-after:always}
 .wrap{max-width:none}.paper{font-size:8.8pt;line-height:1.3;padding:9mm 10mm}
 }
@@ -89,11 +114,12 @@ html,body{background:#fff!important;padding:0!important;margin:0!important}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Learning Map">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
-<body><div class="wrap" id="app"></div>
+<body><div class="topbar noprint"><div class="tbi"><button id="tbBack" class="tbb" aria-label="Back to all tiles">&larr;</button><div class="tbt"><b>Learning Map</b><span id="tbSub">All 54 skills</span></div><button id="tbTheme" class="tbb" aria-label="Theme">Auto</button></div></div><div class="wrap" id="app"></div>
+<nav class="botbar noprint" aria-label="Main"><a href="#" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Progress</span></a><a href="#sensory-guide" data-tab="sensory"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9-9.3C1.7 8.2 4 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3 0 5.3 3.2 4 6.7C19 16.4 12 21 12 21z"/></svg><span>Sensory</span></a><a href="#about" data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></a></nav>
 <script>
 const AR=[["REG",170,"Regulation","Notice feelings|Ask for a break|Calm with support|Choose own tools|Manage the setting|Know my triggers"],
 ["COM",275,"Communication","Connect and share|Show wants|Request and refuse|Comment and answer|Share ideas|Speak up"],
@@ -290,7 +316,9 @@ function paper(id){
  h+=askBlock(id,t)+'<div class="foot"><span>Support level (fill left to right): 1 full help, 2 some help, 3 familiar places, 4 any setting</span><span class="pc">'+'<i></i>'.repeat(4)+'</span></div><div class="foot" style="border:0;margin:0;padding:0"><span>Started: ____________ &nbsp; Notes: _____________________________________</span><span>General guidance, not medical advice</span></div></section>';
  return h}
 function render(){
- const k=(location.hash||"").slice(1).toUpperCase();let h;
+ const k=(location.hash||"").slice(1).toUpperCase();let h;chrome(k);
+ if(k==="PROGRESS"){app.innerHTML=progressView();window.scrollTo(0,0);return}
+ if(k==="ABOUT"){app.innerHTML=aboutView();window.scrollTo(0,0);return}
  if(k==="SENSORY-GUIDE"){app.innerHTML=sgHTML();sgInit();window.scrollTo(0,0);return}
  if(k==="ALL"){h='<div class="nav noprint"><a href="#">Back to all tiles</a></div>'+IDS.map(paper).join("")}
  else if(IDS.includes(k)){const ids=IDS,i=ids.indexOf(k);h='<div class="nav noprint"><a href="#">All tiles</a><a href="#sensory-guide">Sensory guide</a>'+(i>0?'<a href="#'+ids[i-1].toLowerCase()+'">Previous</a>':'')+(i<ids.length-1?'<a href="#'+ids[i+1].toLowerCase()+'">Next</a>':'')+'</div>'+prog(k)+paper(k)}
@@ -301,6 +329,38 @@ function askLinks(q,label){const e=encodeURIComponent(q),a=' target="_blank" rel
 function askBlock(id,t){const g=t.what.split(". ")[0].replace(/\.$/,"");
  return askLinks("My autistic child is working on this skill: “"+title(id)+"” ("+g.charAt(0).toLowerCase()+g.slice(1)+"). How can I help my child learn it? Please give simple steps, examples, daily routine ideas, and what to do if it is hard. Also tell me when to ask a therapist or doctor.","Learn more about this skill").replace('class="ask"','class="ask noprint"')}
 function sgLinks(name){return askLinks("My autistic child is showing this sensory behaviour: “"+name+"”. What are the possible sensory reasons, what can I do in the moment, what everyday ideas can help, what should I avoid, and when should I see a doctor?","Learn more about this behaviour")}
+function progressView(){
+ let d=0,w=0,r=0,n=0;IDS.forEach(id=>{const c=cls(id);c==="done"?d++:c==="started"?w++:c==="ready"?r++:n++});
+ let h='<h1>Progress</h1><p class="mut">Saved on this device only.</p><div class="row"><div class="stats">'+[["Done enough",d],["Working on",w],["Ready to start",r],["Need earlier skills",n]].map(x=>'<div><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join("")+'</div></div>';
+ AR.forEach(a=>{h+='<div class="row" style="--h:'+a[1]+'"><h2>'+a[0]+': '+a[2]+'</h2><div class="bars">'+[1,2,3,4,5,6].map(i=>{const id=a[0]+"-"+i;return '<a class="bar '+cls(id)+'" href="#'+id.toLowerCase()+'" title="'+id+'"><i>'+i+'</i><span>'+lv(id)+'</span></a>'}).join("")+'</div></div>'});
+ const nx=IDS.filter(id=>cls(id)==="ready").sort((a,b)=>depth(a)-depth(b)).slice(0,8);
+ h+='<div class="row"><h2>Ready to start next</h2>'+(nx.length?'<div class="chips">'+nx.map(id=>'<a class="chip ready" style="--h:'+HUE[id.split("-")[0]]+'" href="#'+id.toLowerCase()+'"><b>'+id.split("-")[1]+'</b>'+id+' '+title(id)+'</a>').join("")+'</div>':'<p class="mut" style="margin:0">Record levels on the tile pages to see suggestions here.</p>')+'</div>';
+ return h+'<p><button class="rbtn" data-act="reset">Reset all progress</button></p>'}
+function aboutView(){
+ const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+ return '<h1>About and help</h1>'
+ +'<div class="row" style="--h:200"><h2>How to use it</h2>'+li(["Open a skill from Home. Read what it is and how to check whether your child is already there.","Follow the steps and the daily routine ideas. Use the tips if it is hard.","Record the support level on the tile page. Level 2 opens the next skills; level 3 counts as done enough.","Check Progress to see what is ready to start next."])+'</div>'
+ +'<div class="row" style="--h:140"><h2>Support levels</h2>'+li(["0  Not yet","1  Only with full help","2  Sometimes, with some help","3  Reliable in familiar places","4  Reliable in any setting"])+'</div>'
+ +'<div class="row" style="--h:25"><h2>Good to know</h2>'+li(["This is general guidance, not medical advice. Check with your therapist or doctor.","Prerequisites are typical, not strict. Another route (AAC, visuals, adaptive tools) can replace one.","Your progress is saved on this device only.","Ask Google AI, Ask Claude and Google search open a new tab with only the question text. They need an internet connection."])+'</div>'
+ +'<div class="row" style="--h:275"><h2>Keep it like an app</h2><p class="mut" style="margin:0">On a phone, use Add to Home Screen (iPhone) or Install app (Android) from your browser menu. After the first visit it works without internet.</p></div>'}
+function chrome(k){let sub="All 54 skills",tab="home";
+ if(k==="PROGRESS"){sub="Progress";tab="progress"}else if(k==="ABOUT"){sub="About and help";tab="about"}
+ else if(k==="SENSORY-GUIDE"){sub="Sensory behaviour guide";tab="sensory"}
+ else if(k==="ALL")sub="All pages";else if(IDS.includes(k))sub=k+", "+title(k);
+ document.getElementById("tbSub").textContent=sub;
+ document.title=(sub==="All 54 skills"?"":sub+" | ")+"Learning Map";
+ document.getElementById("tbBack").style.visibility=(k==="ALL"||IDS.includes(k))?"visible":"hidden";
+ document.querySelectorAll(".botbar a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab))}
+const TH=["","light","dark"],THN=["Auto","Light","Dark"];let thi=0;
+try{thi=Math.max(0,TH.indexOf(localStorage.getItem("tgTheme")||""))}catch(x){}
+function applyTh(){const r=document.documentElement;TH[thi]?r.setAttribute("data-theme",TH[thi]):r.removeAttribute("data-theme");const b=document.getElementById("tbTheme");b.textContent=THN[thi];b.setAttribute("aria-label","Theme: "+THN[thi].toLowerCase()+". Tap to change.")}
+document.getElementById("tbTheme").onclick=()=>{thi=(thi+1)%3;try{localStorage.setItem("tgTheme",TH[thi])}catch(x){}applyTh()};
+document.getElementById("tbBack").onclick=()=>{location.hash=""};
+applyTh();
+let rst=0;
+app.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;
+ if(!rst){rst=1;b.textContent="Tap again to clear all progress";setTimeout(()=>{rst=0;if(document.body.contains(b))b.textContent="Reset all progress"},4000)}
+ else{P={};save();rst=0;render()}});
 function sgHTML(){return '<div class="nav noprint"><a href="#">All tiles</a></div><div class="sg"><h1>What is my child telling me?</h1><p>Tap a behaviour. These are possible reasons, not a diagnosis, and every child is different.</p><p>A sudden change can mean pain or illness, so see a doctor.</p><div id="sg-grid"></div><dialog id="sg-d"><header id="sg-h"><h2 id="sg-t"></h2><button class="x" onclick="document.getElementById(\'sg-d\').close()">Close</button></header><div id="sg-body"></div></dialog></div>'}
 function sgInit(){
 // name, colour, why, now, daily, avoid, help, related
