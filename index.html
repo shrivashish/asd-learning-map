@@ -8,7 +8,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--fg:#e8ebf1;--mut:#9ca5b5;--card:#1d222b;--line:#333a47}}
 :root[data-theme="dark"]{--bg:#14171d;--fg:#e8ebf1;--mut:#9ca5b5;--card:#1d222b;--line:#333a47}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Avenir Next","Segoe UI",Verdana,sans-serif;padding:0 12px 40px}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 "Avenir Next","Segoe UI",Verdana,sans-serif;padding:0 12px 40px}
 .wrap{max-width:900px;margin:0 auto}
 h1{font:700 1.8rem/1.15 Georgia,"Times New Roman",serif;margin:22px 0 6px}
 a{color:inherit}.mut{color:var(--mut)}
@@ -100,16 +100,57 @@ a:focus-visible,button:focus-visible{outline:3px solid #3b82f6;outline-offset:2p
 .row ul{margin:0;padding-left:20px}.row li{margin:3px 0}
 .rbtn{font:inherit;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
 @media (prefers-reduced-motion:no-preference){#app>*{animation:fi .18s ease-out}@keyframes fi{from{opacity:0;transform:translateY(4px)}}}
-@media (max-width:700px){.two{grid-template-columns:1fr}.paper{min-height:0;padding:16px}.hd{flex-wrap:wrap}.tag{margin-left:0;text-align:left}}
+html{font-size:calc(100% * var(--ts,1))}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2mm}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{flex:1;margin:0}
+details.fold>summary::after{content:"+";font:700 1.1em sans-serif;color:var(--st);padding-left:8px}
+details.fold[open]>summary::after{content:"\2212"}
+.tk{width:18px;height:18px;margin:0 6px 0 0;vertical-align:-3px;accent-color:var(--st);cursor:pointer}
+.pc i.f{background:var(--st);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nt{width:100%;font:inherit;border:1.5px solid var(--ed,var(--line));border-radius:10px;padding:8px;background:#fff;color:#1d2430;resize:vertical}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.paper .lvs button:not(.on),.paper .rbtn{color:#1d2430;border-color:var(--ed)}
+[data-pb] a{font-weight:600;text-decoration:underline}
+label.rbtn{display:inline-block}
+.pn{display:flex;gap:8px;margin:10px auto;max-width:210mm}
+.pn a{flex:1;text-decoration:none;text-align:center;padding:12px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:.92rem}
+.pn small{font-weight:400;color:var(--mut)}.pn span{flex:1}
+.fbar{margin:10px 0}
+.fbar input{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fchips button{font:inherit;font-size:.88rem;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:40px}
+.fchips button.on{background:var(--bar);border-color:var(--bar);color:#fff}
+.upd{display:block;width:100%;border:0;font:inherit;font-weight:600;background:#b5532f;color:#fff;padding:9px 12px;cursor:pointer}
+.upd[hidden]{display:none}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;font-size:.85rem}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:5px;border:1.5px solid hsl(215 45% 55%);background:hsl(215 70% 94%)}
+.sw.done{background:hsl(215 55% 30%);border-color:transparent}.sw.started{background:hsl(215 85% 87%)}.sw.ready{border-width:2.6px}.sw.locked{border-style:dashed;background:transparent;opacity:.7}
+body.offline .ask .ab{opacity:.4;pointer-events:none}
+body.offline .ask::after{content:"You are offline. These buttons need internet.";display:block;font-size:.82rem;margin-top:4px}
+.lvs button,.rbtn,.ab{min-height:44px}.ab{display:inline-flex;align-items:center}.tbb{min-height:40px}
+@media (max-width:700px){
+.two{grid-template-columns:1fr}
+.paper{margin:8px -12px;width:auto;max-width:none;min-height:0;border-radius:0;box-shadow:none;font-size:1rem;line-height:1.5;padding:14px 14px 18px}
+.hd{flex-wrap:wrap}.tag{margin-left:0;text-align:left;font-size:.8rem}
+.paper .hd h2{font-size:1.35rem}.paper .hd .sub{font-size:.85rem}
+.paper .sec h3{font-size:1.08rem}.paper .help{font-size:.9rem}
+.paper .rt{grid-template-columns:76px 1fr}
+.paper ol li{padding-left:30px}.paper ol li::before{width:22px;height:22px;font:700 .8rem/22px sans-serif;top:1px}
+.paper .foot{flex-direction:column;align-items:flex-start;font-size:.85rem}
+.paper .ex{padding:8px 12px}.need{font-size:.75rem}
+}
 @media print{
 @page{size:A4;margin:0}
 html,body{background:#fff!important;padding:0!important;margin:0!important}
 :root{padding:0!important}
-.noprint{display:none!important}body::before{display:none}
+.noprint{display:none!important}body::before{display:none}details.fold>summary::after{display:none}details.fold>summary{cursor:default}.tk{display:inline-block}details.fold:not([open])::details-content{content-visibility:visible;display:block}
 .paper{margin:0;width:210mm;height:297mm;min-height:0;box-shadow:none;border-radius:0;overflow:hidden;break-after:page;page-break-after:always}
 .wrap{max-width:none}.paper{font-size:8.8pt;line-height:1.3;padding:9mm 10mm}
 }
-</style><link rel="manifest" href="manifest.webmanifest">
+</style><script>window.PWA=true</script>
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1e3a6e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,7 +159,7 @@ html,body{background:#fff!important;padding:0!important;margin:0!important}
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
-<body><div class="topbar noprint"><div class="tbi"><button id="tbBack" class="tbb" aria-label="Back to all tiles">&larr;</button><div class="tbt"><b>Learning Map</b><span id="tbSub">All 54 skills</span></div><button id="tbTheme" class="tbb" aria-label="Theme">Auto</button></div></div><div class="wrap" id="app"></div>
+<body><div class="topbar noprint"><div class="tbi"><button id="tbBack" class="tbb" aria-label="Back to all tiles">&larr;</button><div class="tbt"><b>Learning Map</b><span id="tbSub">All 54 skills</span></div><button id="tbTheme" class="tbb" aria-label="Theme">Auto</button></div><button id="upd" class="upd" hidden>Update available. Tap to refresh.</button></div><div class="wrap" id="app"></div>
 <nav class="botbar noprint" aria-label="Main"><a href="#" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Progress</span></a><a href="#sensory-guide" data-tab="sensory"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9-9.3C1.7 8.2 4 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3 0 5.3 3.2 4 6.7C19 16.4 12 21 12 21z"/></svg><span>Sensory</span></a><a href="#about" data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></a></nav>
 <script>
 const AR=[["REG",170,"Regulation","Notice feelings|Ask for a break|Calm with support|Choose own tools|Manage the setting|Know my triggers"],
@@ -287,43 +328,64 @@ function gen(id){const a=id.split("-")[0],g=GT[id],A=AT[a],ds=needs(id),un=IDS.f
  steps:(E[id]?[["Start here",E[id][1]]]:[]).concat(A.s.map(x=>x.split("|"))),ex:[g[3]],rt:A.r.map(x=>x.split("|")),hard:(E[id]?[["For this skill",E[id][2]]]:[]).concat(A.h.map(x=>x.split("|"))),
  go:"Level 2 (sometimes, with some help) is enough to start the tiles that depend on this one. Call it done at level 3: most days, with at least 2 people in 2 places, and fewer prompts than before.",
  help:"Ask a paediatrician, OT or speech therapist if there is no change after 4 to 6 weeks, you suspect pain or a sensory problem, or he loses skills."}}
-function prog(id){const L=["Not yet","Full help","Some help","Familiar places","Any setting"],un=IDS.filter(x=>allNeeds(x).includes(id)).slice(0,10),nd=allNeeds(id).filter(c=>lv(c)<2),l=lv(id);
- let h='<div class="prog noprint"><b>How is he doing with '+id+', '+title(id)+'?</b><div class="lvs">'+L.map((t,i)=>'<button data-id="'+id+'" data-lv="'+i+'" class="'+(l===i?"on":"")+'">'+i+' '+t+'</button>').join("")+'</div>';
- h+='<p>'+(l>=3?"Done enough. Move on, and keep practising it in daily life.":l===2?"Level 2 is enough to start the next tiles below. Keep practising this one too; level 3 marks it done.":"Aim for level 2 to start the next tiles, and level 3 to call this one done.")+'</p>';
+let M={},F=[],LAST="",fq="",ff="all",dp=null;
+try{M=JSON.parse(localStorage.getItem("tg2")||"{}")||{}}catch(x){M={}}
+try{const o=JSON.parse(localStorage.getItem("tg3")||"{}");F=o.f||[];LAST=o.l||""}catch(x){}
+const saveM=()=>{try{localStorage.setItem("tg2",JSON.stringify(M))}catch(x){}};
+const saveF=()=>{try{localStorage.setItem("tg3",JSON.stringify({f:F,l:LAST}))}catch(x){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const mt=id=>M[id]||(M[id]={});
+const canPrint=()=>window.PWA===true;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function setLv(id,l){P[id]=l;save();const m=mt(id);if(l>0&&!m.s)m.s=today();m.u=today();saveM()}
+const circ=id=>[0,1,2,3].map(i=>'<i class="'+(lv(id)>i?"f":"")+'"></i>').join("");
+const fline=id=>{const m=M[id]||{};return "Started: "+(m.s||"____________")+" &nbsp; Notes: "+(m.n?esc(m.n.slice(0,140)):"_____________________________________")};
+const luStr=id=>{const m=M[id]||{};return (m.s?"Started "+m.s+". ":"")+(m.u?"Last updated "+m.u+".":"No updates yet.")};
+function refreshPrint(id){document.querySelectorAll('.paper[data-id="'+id+'"]').forEach(p=>{const a=p.querySelector(".pc"),b=p.querySelector(".fl");if(a)a.innerHTML=circ(id);if(b)b.innerHTML=fline(id)});document.querySelectorAll('[data-pb="'+id+'"] .lu').forEach(e=>e.textContent=luStr(id))}
+function progInner(id){const L=["Not yet","Full help","Some help","Familiar places","Any setting"],l=lv(id),m=M[id]||{},un=IDS.filter(x=>allNeeds(x).includes(id)).slice(0,10),nd=allNeeds(id).filter(c=>lv(c)<2),pin=F.includes(id);
+ let h='<div class="lvs">'+L.map((t,i)=>'<button data-id="'+id+'" data-lv="'+i+'" class="'+(l===i?"on":"")+'">'+i+' '+t+'</button>').join("")+'</div>';
+ h+='<p>'+(l>=3?"Done enough. Move on, and keep practising it in daily life.":l===2?"Level 2 is enough to start the next skills below. Keep practising this one too; level 3 marks it done.":"Aim for level 2 to start the next skills, and level 3 to call this one done.")+'</p>';
  if(nd.length)h+='<p>Build these first (level 2 or more): '+nd.map(c=>'<a href="#'+c.toLowerCase()+'">'+c+'</a>').join(", ")+'</p>';
- if(un.length)h+='<p>Next tiles this opens: '+un.map(x=>'<a href="#'+x.toLowerCase()+'">'+x+(ready(x)?" (ready)":"")+'</a>').join(", ")+'</p>';
- return h+'</div>'}
-app.addEventListener("click",ev=>{const b=ev.target.closest("[data-lv]");if(!b)return;P[b.dataset.id]=+b.dataset.lv;save();render()});
+ if(un.length)h+='<p>Next skills this opens: '+un.map(x=>'<a href="#'+x.toLowerCase()+'">'+x+(ready(x)?" (ready)":"")+'</a>').join(", ")+'</p>';
+ h+='<textarea class="nt" rows="3" data-note="'+id+'" aria-label="Notes" placeholder="Notes: what worked, what didn’t, who helped">'+esc(m.n||"")+'</textarea>';
+ h+='<p class="mut lu" style="margin:6px 0 0;font-size:.82rem">'+luStr(id)+'</p>';
+ h+='<div class="pbtns"><button class="rbtn" data-act="pin" data-id="'+id+'">'+(pin?"★ Pinned to Today’s focus":"☆ Pin to Today’s focus")+'</button>'+(canPrint()?'<button class="rbtn" data-act="print">Print this page</button>':"")+'</div>';
+ return h}
+function upd(id){document.querySelectorAll('[data-pb="'+id+'"]').forEach(e=>e.innerHTML=progInner(id));refreshPrint(id)}
 function index(){
- let h='<h1>Tile guides</h1><p class="mut">One A4 page per skill: what it is, how to check it, how to build it, daily routine, and what to do if it is hard. Tap any tile. Colours show progress: a solid fill is done enough, a thick outline is ready to start, and a dashed outline needs earlier skills first. REG-1 and COM-1 have full guides; the other tiles use a shorter guide with the same layout.</p><div class="nav"><a href="#all">See all pages together</a><a href="#sensory-guide">Sensory behaviour guide</a></div><div class="row" style="--h:200"><h2>Sensory behaviour guide</h2><p class="mut" style="margin:0 0 8px">What is my child telling me? Tap a behaviour to see why it may happen, what to do in the moment, everyday ideas, what to avoid and when to get help.</p><a class="chip" href="#sensory-guide"><b>?</b>Open the guide</a></div>';
- AR.forEach(a=>{h+='<div class="row" style="--h:'+a[1]+'"><h2>'+a[0]+': '+a[2]+'</h2><div class="chips">';
+ let h='<h1>Tile guides</h1><p class="mut">Pick a skill to see what it means, how to check whether your child is already there, how to build it, how to fit it into the day, and what to do if it is hard. Not sure where to begin? Start with REG-1, then follow the skills marked Ready.</p><p class="lgd"><span class="lg"><i class="sw done"></i>Done enough</span><span class="lg"><i class="sw started"></i>Working on</span><span class="lg"><i class="sw ready"></i>Ready to start</span><span class="lg"><i class="sw locked"></i>Needs earlier skills</span></p>'+cf()+fbar()+'<div class="row" style="--h:200"><h2>Sensory behaviour guide</h2><p class="mut" style="margin:0 0 8px">What is my child telling me? Tap a behaviour to see why it may happen, what to do in the moment, everyday ideas, what to avoid and when to get help.</p><a class="chip" href="#sensory-guide"><b>?</b>Open the guide</a></div>';
+ AR.forEach(a=>{h+='<div class="row arow" data-n="'+a[2]+'" style="--h:'+a[1]+'"><h2>'+a[0]+': '+a[2]+'</h2><div class="chips">';
   a[3].split("|").forEach((t,i)=>{const id=a[0]+"-"+(i+1);const ok=1;
-   h+=ok?'<a class="chip '+cls(id)+'" href="#'+id.toLowerCase()+'"><b>'+(i+1)+'</b>'+t+'</a>':'<span class="chip soon"><b>'+(i+1)+'</b>'+t+'</span>'});
+   h+=ok?'<a class="chip '+cls(id)+'" data-id="'+id+'" href="#'+id.toLowerCase()+'"><b>'+(i+1)+'</b>'+t+'</a>':'<span class="chip soon"><b>'+(i+1)+'</b>'+t+'</span>'});
   h+='</div></div>'});
- h+='<p class="note">To print: open the page you want, or “See all”, then use the artifact’s Export, PDF option. Each tile prints on its own A4 sheet.</p>';
  return h}
 function paper(id){
- const t=TILES[id]||gen(id),[ar,n]=id.split("-"),A=AR.find(x=>x[0]===ar),ti=A[3].split("|")[n-1];
+ const t=TILES[id]||gen(id),[ar,n]=id.split("-"),A=AR.find(x=>x[0]===ar),ti=A[3].split("|")[n-1],m=M[id]||{},ck=k=>m.c&&m.c[k]?" checked":"";
  const nd=t.needs.length?t.needs.map(c=>'<span class="need" style="background:hsl('+HUE[c.split("-")[0]]+' 55% 30%)">'+c+'</span>').join(""):'<span class="need" style="background:#1e8c3c">START HERE</span>';
- let h='<section class="paper" style="--h:'+A[1]+'"><div class="hd"><div class="big">'+n+'</div><div><h2>'+ti+'</h2><div class="sub">'+id+', '+A[2]+'</div></div><div class="tag">Needs first '+nd+'<br>Earliest step<span>'+t.step+'</span></div></div>';
- h+='<div class="two"><div class="sec"><h3>What it is</h3><p>'+t.what+'</p></div><div class="sec"><h3>Why it matters</h3><p>'+t.why+'</p></div></div><div class="two"><div class="col">';
- h+='<div class="sec ck"><h3>Is he there?</h3>'+t.check.map(c=>'<p><b>'+c[0]+':</b> '+c[1]+'</p>').join("")+'</div>';
- h+='<div class="sec"><h3>How to build it</h3><ol>'+t.steps.map(s=>'<li><b>'+s[0]+'.</b> '+s[1]+'</li>').join("")+'</ol></div>';
- h+='<div class="sec"><h3>Examples</h3><div class="ex">'+t.ex.map(x=>'<p>'+x+'</p>').join("")+'</div></div></div><div class="col">';
- h+='<div class="sec"><h3>Fit it into the day</h3><div class="rt">'+t.rt.map(r=>'<b>'+r[0]+'</b><span>'+r[1]+'</span>').join("")+'</div></div>';
- h+='<div class="sec hard"><h3>If it is hard</h3>'+t.hard.map(r=>'<p><b>'+r[0]+'</b>'+r[1]+'</p>').join("")+'</div>';
- h+='<div class="sec"><h3>When to move on</h3><div class="go">'+t.go+'</div></div><div class="sec help"><b>Get extra help.</b> '+t.help+'</div></div></div>';
- h+=askBlock(id,t)+'<div class="foot"><span>Support level (fill left to right): 1 full help, 2 some help, 3 familiar places, 4 any setting</span><span class="pc">'+'<i></i>'.repeat(4)+'</span></div><div class="foot" style="border:0;margin:0;padding:0"><span>Started: ____________ &nbsp; Notes: _____________________________________</span><span>General guidance, not medical advice</span></div></section>';
+ const fd=(tt,body,keep)=>'<details class="sec fold" open'+(keep?' data-keep="1"':"")+'><summary><h3>'+tt+'</h3></summary>'+body+'</details>';
+ const box=k=>'<input type="checkbox" class="tk" data-ck="'+k+'" data-tid="'+id+'"'+ck(k)+'> ';
+ let h='<section class="paper" data-id="'+id+'" style="--h:'+A[1]+'"><div class="hd"><div class="big">'+n+'</div><div><h2>'+ti+'</h2><div class="sub">'+id+', '+A[2]+'</div></div><div class="tag">Needs first '+nd+'<br>Earliest step<span>'+t.step+'</span></div></div>';
+ h+='<details class="sec fold noprint" open data-keep="1" style="margin-top:3.5mm"><summary><h3>How is he doing?</h3></summary><div data-pb="'+id+'">'+progInner(id)+'</div></details>';
+ h+='<div class="two">'+fd("What it is","<p>"+t.what+"</p>",1)+fd("Why it matters","<p>"+t.why+"</p>")+'</div><div class="two"><div class="col">';
+ h+=fd("Is he there?",t.check.map((c,i)=>"<p>"+box("c"+i)+"<b>"+c[0]+":</b> "+c[1]+"</p>").join(""),1).replace('class="sec fold"','class="sec fold ck"');
+ h+=fd("How to build it","<ol>"+t.steps.map((x,i)=>"<li>"+box("s"+i)+"<b>"+x[0]+".</b> "+x[1]+"</li>").join("")+"</ol>");
+ h+=fd("Examples",'<div class="ex">'+t.ex.map(x=>"<p>"+x+"</p>").join("")+"</div>");
+ h+='</div><div class="col">';
+ h+=fd("Fit it into the day",'<div class="rt">'+t.rt.map(r=>"<b>"+r[0]+"</b><span>"+r[1]+"</span>").join("")+"</div>");
+ h+=fd("If it is hard",t.hard.map(r=>"<p><b>"+r[0]+"</b>"+r[1]+"</p>").join("")).replace('class="sec fold"','class="sec fold hard"');
+ h+=fd("When to move on",'<div class="go">'+t.go+"</div>");
+ h+='<div class="sec help"><b>Get extra help.</b> '+t.help+'</div></div></div>';
+ h+=askBlock(id,t)+'<div class="foot"><span>Support level (fill left to right): 1 full help, 2 some help, 3 familiar places, 4 any setting</span><span class="pc">'+circ(id)+'</span></div><div class="foot" style="border:0;margin:0;padding:0"><span class="fl">'+fline(id)+'</span><span>General guidance, not medical advice</span></div></section>';
  return h}
 function render(){
  const k=(location.hash||"").slice(1).toUpperCase();let h;chrome(k);
  if(k==="PROGRESS"){app.innerHTML=progressView();window.scrollTo(0,0);return}
- if(k==="ABOUT"){app.innerHTML=aboutView();window.scrollTo(0,0);return}
+ if(k==="ABOUT"){app.innerHTML=aboutView();window.scrollTo(0,0);post(k);return}
  if(k==="SENSORY-GUIDE"){app.innerHTML=sgHTML();sgInit();window.scrollTo(0,0);return}
- if(k==="ALL"){h='<div class="nav noprint"><a href="#">Back to all tiles</a></div>'+IDS.map(paper).join("")}
- else if(IDS.includes(k)){const ids=IDS,i=ids.indexOf(k);h='<div class="nav noprint"><a href="#">All tiles</a><a href="#sensory-guide">Sensory guide</a>'+(i>0?'<a href="#'+ids[i-1].toLowerCase()+'">Previous</a>':'')+(i<ids.length-1?'<a href="#'+ids[i+1].toLowerCase()+'">Next</a>':'')+'</div>'+prog(k)+paper(k)}
+ if(k==="ALL"){h=IDS.map(paper).join("")}
+ else if(IDS.includes(k)){h=paper(k)+pn(k)}
  else h=index();
- app.innerHTML=h;window.scrollTo(0,0)}
+ app.innerHTML=h;window.scrollTo(0,0);post(k)}
 function askLinks(q,label){const e=encodeURIComponent(q),a=' target="_blank" rel="noopener noreferrer" href="';
  return '<div class="ask"><b>'+label+'</b><div class="askb"><a class="ab g1"'+a+'https://www.google.com/search?udm=50&amp;q='+e+'">Ask Google AI</a><a class="ab c1"'+a+'https://claude.ai/new?q='+e+'">Ask Claude</a><a class="ab"'+a+'https://www.google.com/search?q='+e+'">Google search</a></div><p>Opens in a new tab with the question already filled in. AI answers can be wrong or too general. Check with your therapist or doctor.</p></div>'}
 function askBlock(id,t){const g=t.what.split(". ")[0].replace(/\.$/,"");
@@ -335,14 +397,16 @@ function progressView(){
  AR.forEach(a=>{h+='<div class="row" style="--h:'+a[1]+'"><h2>'+a[0]+': '+a[2]+'</h2><div class="bars">'+[1,2,3,4,5,6].map(i=>{const id=a[0]+"-"+i;return '<a class="bar '+cls(id)+'" href="#'+id.toLowerCase()+'" title="'+id+'"><i>'+i+'</i><span>'+lv(id)+'</span></a>'}).join("")+'</div></div>'});
  const nx=IDS.filter(id=>cls(id)==="ready").sort((a,b)=>depth(a)-depth(b)).slice(0,8);
  h+='<div class="row"><h2>Ready to start next</h2>'+(nx.length?'<div class="chips">'+nx.map(id=>'<a class="chip ready" style="--h:'+HUE[id.split("-")[0]]+'" href="#'+id.toLowerCase()+'"><b>'+id.split("-")[1]+'</b>'+id+' '+title(id)+'</a>').join("")+'</div>':'<p class="mut" style="margin:0">Record levels on the tile pages to see suggestions here.</p>')+'</div>';
- return h+'<p><button class="rbtn" data-act="reset">Reset all progress</button></p>'}
+ return h+'<div class="row"><h2>Back up, restore and share</h2><p class="mut" style="margin:0 0 8px">Progress and notes live only in this browser. Save a backup before clearing data or changing phones.</p><div class="pbtns"><button class="rbtn" data-act="backup">Save backup file</button><button class="rbtn" data-act="share">Share summary</button><label class="rbtn">Restore from file<input type="file" accept=".json,application/json" data-file="1" hidden></label></div><textarea id="bk" class="nt" rows="6" placeholder="Backup or summary text appears here. To restore, paste a backup here and tap Restore from text."></textarea><div class="pbtns"><button class="rbtn" data-act="copy">Copy text</button><button class="rbtn" data-act="paste">Restore from text</button></div><p id="bkm" class="mut" style="margin:0"></p></div><p><button class="rbtn" data-act="reset">Reset all progress</button></p>'}
 function aboutView(){
  const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
  return '<h1>About and help</h1>'
  +'<div class="row" style="--h:200"><h2>How to use it</h2>'+li(["Open a skill from Home. Read what it is and how to check whether your child is already there.","Follow the steps and the daily routine ideas. Use the tips if it is hard.","Record the support level on the tile page. Level 2 opens the next skills; level 3 counts as done enough.","Check Progress to see what is ready to start next."])+'</div>'
  +'<div class="row" style="--h:140"><h2>Support levels</h2>'+li(["0  Not yet","1  Only with full help","2  Sometimes, with some help","3  Reliable in familiar places","4  Reliable in any setting"])+'</div>'
  +'<div class="row" style="--h:25"><h2>Good to know</h2>'+li(["This is general guidance, not medical advice. Check with your therapist or doctor.","Prerequisites are typical, not strict. Another route (AAC, visuals, adaptive tools) can replace one.","Your progress is saved on this device only.","Ask Google AI, Ask Claude and Google search open a new tab with only the question text. They need an internet connection."])+'</div>'
- +'<div class="row" style="--h:275"><h2>Keep it like an app</h2><p class="mut" style="margin:0">On a phone, use Add to Home Screen (iPhone) or Install app (Android) from your browser menu. After the first visit it works without internet.</p></div>'}
+ +'<div class="row" style="--h:275"><h2>Keep it like an app</h2><p class="mut" style="margin:0">On a phone, use Add to Home Screen (iPhone) or Install app (Android) from your browser menu. After the first visit it works without internet.</p><p style="margin:10px 0 0"><button class="rbtn" id="inst" data-act="install" hidden>Install app</button></p></div>'
+ +'<div class="row" style="--h:90"><h2>Text size</h2><div class="pbtns"><button class="rbtn" data-ts="0.9">Smaller</button><button class="rbtn" data-ts="1">Normal</button><button class="rbtn" data-ts="1.15">Larger</button><button class="rbtn" data-ts="1.3">Largest</button></div></div>'
+ +'<div class="row" style="--h:45"><h2>Print</h2><p class="mut" style="margin:0 0 8px">'+(canPrint()?'Each skill prints on its own A4 sheet. Open one skill and tap Print this page, or print all 54.</p><div class="pbtns"><button class="rbtn" data-act="printall">Print all 54 pages</button><a class="chip" href="#all"><b>&rsaquo;</b>See all pages together</a></div>':'Each skill is laid out as one A4 sheet. This preview cannot open the print dialog. To print one skill, open it and use the artifact’s Export, PDF option. To print all 54, open See all 54 pages together, then use Export, PDF. Or install the app and print from there.</p><div class="pbtns"><a class="chip" href="#all"><b>&rsaquo;</b>See all 54 pages together</a></div>')+'</div>'}
 function chrome(k){let sub="All 54 skills",tab="home";
  if(k==="PROGRESS"){sub="Progress";tab="progress"}else if(k==="ABOUT"){sub="About and help";tab="about"}
  else if(k==="SENSORY-GUIDE"){sub="Sensory behaviour guide";tab="sensory"}
@@ -357,11 +421,61 @@ function applyTh(){const r=document.documentElement;TH[thi]?r.setAttribute("data
 document.getElementById("tbTheme").onclick=()=>{thi=(thi+1)%3;try{localStorage.setItem("tgTheme",TH[thi])}catch(x){}applyTh()};
 document.getElementById("tbBack").onclick=()=>{location.hash=""};
 applyTh();
+const BKTXT=()=>JSON.stringify({app:"learning-map",v:1,date:today(),P:P,M:M,F:F});
+function bkMsg(t){const e=document.getElementById("bkm");if(e)e.textContent=t}
+function restore(txt){let o;try{o=JSON.parse(txt)}catch(x){return bkMsg("That is not a valid backup.")}
+ if(!o||o.app!=="learning-map"||typeof o.P!=="object")return bkMsg("That is not a Learning Map backup.");
+ P=o.P||{};M=o.M||{};F=Array.isArray(o.F)?o.F:[];save();saveM();saveF();bkMsg("Restored "+Object.keys(P).length+" skill levels. Check Home and Progress.")}
+function summary(){let t="Autism Learning Map progress ("+today()+")\n";
+ AR.forEach(a=>{t+="\n"+a[0]+" "+a[2]+": "+[1,2,3,4,5,6].map(i=>i+"="+lv(a[0]+"-"+i)).join("  ")});
+ const ns=IDS.filter(id=>M[id]&&M[id].n);if(ns.length){t+="\n\nNotes";ns.forEach(id=>{t+="\n"+id+" "+title(id)+": "+M[id].n})}
+ return t+"\n\nLevels: 0 not yet, 1 full help, 2 some help, 3 familiar places, 4 any setting."}
+function setTs(v){document.documentElement.style.setProperty("--ts",v);try{localStorage.setItem("tgTs",v)}catch(x){}}
+try{const v=localStorage.getItem("tgTs");if(v)document.documentElement.style.setProperty("--ts",v)}catch(x){}
+const chipOf=id=>'<a class="chip '+cls(id)+'" style="--h:'+HUE[id.split("-")[0]]+'" href="#'+id.toLowerCase()+'"><b>'+id.split("-")[1]+'</b>'+id+' '+title(id)+'</a>';
+function cf(){let h='<div class="row"><h2>Today’s focus</h2>'+(F.length?'<div class="chips">'+F.map(chipOf).join("")+'</div>':'<p class="mut" style="margin:0">Open a skill and tap the star to pin up to 3 skills here.</p>')+'</div>';
+ if(LAST&&IDS.includes(LAST))h+='<div class="row"><h2>Continue</h2><div class="chips">'+chipOf(LAST)+'</div></div>';return h}
+const fbar=()=>'<div class="fbar noprint"><input id="q" type="search" placeholder="Search skills, e.g. toilet, break, friend" value="'+esc(fq)+'" aria-label="Search skills"><div class="fchips">'+[["all","All"],["ready","Ready"],["progress","In progress"],["done","Done"]].map(x=>'<button data-f="'+x[0]+'" class="'+(ff===x[0]?"on":"")+'">'+x[1]+'</button>').join("")+'</div></div>';
+function applyFilter(){const q=fq.trim().toLowerCase();
+ document.querySelectorAll(".arow").forEach(r=>{let n=0;r.querySelectorAll(".chip[data-id]").forEach(c=>{const id=c.dataset.id,k=cls(id);
+  const okq=!q||(id+" "+title(id)+" "+r.dataset.n).toLowerCase().includes(q);
+  const okf=ff==="all"||(ff==="ready"&&k==="ready")||(ff==="progress"&&k==="started")||(ff==="done"&&k==="done");
+  c.style.display=okq&&okf?"":"none";if(okq&&okf)n++});r.style.display=n?"":"none"});
+ document.querySelectorAll(".fchips button").forEach(b=>b.classList.toggle("on",b.dataset.f===ff))}
+function foldInit(){if(window.matchMedia&&matchMedia("(max-width:700px)").matches)document.querySelectorAll("details.fold:not([data-keep])").forEach(d=>{d.open=false})}
+function post(k){if(IDS.includes(k)){LAST=k;saveF()}applyFilter();foldInit();const ib=document.getElementById("inst");if(ib&&dp)ib.hidden=false}
+function pn(k){const i=IDS.indexOf(k),p=IDS[i-1],n=IDS[i+1];
+ return '<div class="pn noprint">'+(p?'<a href="#'+p.toLowerCase()+'">&larr; '+p+'<br><small>'+title(p)+'</small></a>':'<span></span>')+(n?'<a href="#'+n.toLowerCase()+'">'+n+' &rarr;<br><small>'+title(n)+'</small></a>':'<span></span>')+'</div>'}
+function syncOn(){document.body.classList.toggle("offline",!navigator.onLine)}
+addEventListener("online",syncOn);addEventListener("offline",syncOn);syncOn();
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;const b=document.getElementById("inst");if(b)b.hidden=false});
+addEventListener("beforeprint",()=>document.querySelectorAll("details.fold").forEach(d=>{d.dataset.was=d.open?"1":"";d.open=true}));
+addEventListener("afterprint",()=>document.querySelectorAll("details.fold").forEach(d=>{if(d.dataset.was==="")d.open=false}));
 let rst=0;
-app.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;
- if(!rst){rst=1;b.textContent="Tap again to clear all progress";setTimeout(()=>{rst=0;if(document.body.contains(b))b.textContent="Reset all progress"},4000)}
- else{P={};save();rst=0;render()}});
-function sgHTML(){return '<div class="nav noprint"><a href="#">All tiles</a></div><div class="sg"><h1>What is my child telling me?</h1><p>Tap a behaviour. These are possible reasons, not a diagnosis, and every child is different.</p><p>A sudden change can mean pain or illness, so see a doctor.</p><div id="sg-grid"></div><dialog id="sg-d"><header id="sg-h"><h2 id="sg-t"></h2><button class="x" onclick="document.getElementById(\'sg-d\').close()">Close</button></header><div id="sg-body"></div></dialog></div>'}
+app.addEventListener("click",ev=>{
+ if(!navigator.onLine&&ev.target.closest(".ab")){ev.preventDefault();return}
+ const f=ev.target.closest("[data-f]");if(f){ff=f.dataset.f;applyFilter();return}
+ const z=ev.target.closest("[data-ts]");if(z){setTs(z.dataset.ts);return}
+ const b=ev.target.closest("[data-lv],[data-act]");if(!b)return;
+ const d=b.dataset,bk=document.getElementById("bk");
+ if(d.lv!==undefined){setLv(d.id,+d.lv);upd(d.id);return}
+ const a=d.act;
+ if(a==="pin"){const i=F.indexOf(d.id);if(i>=0)F.splice(i,1);else{F.push(d.id);if(F.length>3)F.shift()}saveF();upd(d.id)}
+ else if(a==="print")window.print();
+ else if(a==="printall"){location.hash="#all";setTimeout(()=>window.print(),500)}
+ else if(a==="install"){if(dp){dp.prompt();dp=null;b.hidden=true}}
+ else if(a==="backup"){const t=BKTXT();bk.value=t;try{const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));l.download="learning-map-backup-"+today()+".json";document.body.appendChild(l);l.click();l.remove()}catch(x){}bkMsg("Backup ready. If no file was saved, copy the text above and keep it somewhere safe.")}
+ else if(a==="share"){const t=summary();bk.value=t;if(navigator.share)navigator.share({title:"Learning Map progress",text:t}).catch(()=>{});bkMsg("Summary ready. Copy it, or use your share menu.")}
+ else if(a==="copy"){bk.select();try{document.execCommand("copy")}catch(x){}if(navigator.clipboard)navigator.clipboard.writeText(bk.value).catch(()=>{});bkMsg("Copied, if your browser allows it.")}
+ else if(a==="paste")restore(bk.value);
+ else if(a==="reset"){if(!rst){rst=1;b.textContent="Tap again to clear all progress and notes";setTimeout(()=>{rst=0;if(document.body.contains(b))b.textContent="Reset all progress"},4000)}else{P={};M={};F=[];save();saveM();saveF();rst=0;render()}}});
+app.addEventListener("input",ev=>{const t=ev.target;
+ if(t.id==="q"){fq=t.value;applyFilter()}
+ else if(t.dataset.note){const m=mt(t.dataset.note);m.n=t.value;m.u=today();saveM();refreshPrint(t.dataset.note)}});
+app.addEventListener("change",ev=>{const t=ev.target;
+ if(t.dataset.file&&t.files[0]){const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(t.files[0]);t.value=""}
+ else if(t.dataset.ck){const m=mt(t.dataset.tid);m.c=m.c||{};if(t.checked)m.c[t.dataset.ck]=1;else delete m.c[t.dataset.ck];m.u=today();saveM();refreshPrint(t.dataset.tid)}});
+function sgHTML(){return '<div class="sg"><h1>What is my child telling me?</h1><p>Tap a behaviour. These are possible reasons, not a diagnosis, and every child is different.</p><p>A sudden change can mean pain or illness, so see a doctor.</p><div id="sg-grid"></div><dialog id="sg-d"><header id="sg-h"><h2 id="sg-t"></h2><button class="x" onclick="document.getElementById(\'sg-d\').close()">Close</button></header><div id="sg-body"></div></dialog></div>'}
 function sgInit(){
 // name, colour, why, now, daily, avoid, help, related
 const B=[
@@ -471,6 +585,11 @@ d.onclick=e=>{if(e.target===d)d.close()};
 window.sgShow=show}
 addEventListener("hashchange",render);render();
 </script><script>
-if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(reg=>{
+ const show=w=>{const b=document.getElementById("upd");if(!b)return;b.hidden=false;b.onclick=()=>{b.textContent="Updating...";w.postMessage("SKIP_WAITING")}};
+ if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
+ reg.addEventListener("updatefound",()=>{const n=reg.installing;if(n)n.addEventListener("statechange",()=>{if(n.state==="installed"&&navigator.serviceWorker.controller)show(n)})});
+ let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()});
+ setInterval(()=>{reg.update().catch(()=>{})},3600000)}).catch(()=>{})})}
 </script>
 </body></html>
