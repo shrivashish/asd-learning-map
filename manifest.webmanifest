@@ -1,7 +1,7 @@
 {
   "name": "Autism Learning Map: Tile Guides",
   "short_name": "Learning Map",
-  "description": "A 54-skill autism learning map with printable guides for each skill, prerequisites and progress tracking.",
+  "description": "Life skills and academics learning map for parents of autistic children, with printable guides and progress tracking. Not medical advice.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
