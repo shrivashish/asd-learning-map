@@ -143,16 +143,20 @@ body.offline .wsx .ab{opacity:.4;pointer-events:none}
 .seqb{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:3.5mm}
 .sheet .cut{margin:3.5mm 0 0;text-align:center;font-size:.9em;color:#4a5262}
 .sheet .ph{position:absolute;right:1mm;top:1mm;font-size:12pt;cursor:pointer;opacity:.7}
-.sheet .cds.big{grid-template-columns:repeat(3,1fr)}
-.tfr{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:2mm}.tfr i{aspect-ratio:1;border:2px solid var(--st);border-radius:2mm;background:#fff}
+.sheet .cds.three{grid-template-columns:repeat(3,1fr)}
+.sheet .cds.three .cd{min-height:50mm;display:flex;flex-direction:column;justify-content:center}
+.sheet .cds.three .pic{min-height:32mm}
+.sheet .cds.three .em{font-size:48pt}
+.sheet .cds.three .lb{font-size:15pt}
+.tfr{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:2mm}.tfr i{display:block;height:17mm;border:2px solid var(--st);border-radius:2mm;background:#fff}
 .nlg{display:grid;grid-template-columns:repeat(11,1fr);margin-top:3mm;border:2px solid var(--st);border-radius:2mm;overflow:hidden}
 .nlg span,.nlg .nb{height:20mm;display:grid;place-items:center;font:700 20pt Georgia,serif;color:#1d2430;border:0;border-right:1.5px solid var(--st);background:#fff;text-align:center;padding:0;width:100%}.nlg>:last-child{border-right:0}
 .nlg .nb{font-size:18pt}
-.sheet .cds.lg .cd{min-height:var(--ch);display:flex;flex-direction:column;justify-content:center}
-.sheet .cds.lg .pic{min-height:calc(var(--ch) - 16mm)}
-.sheet .cds.lg .em{font-size:calc(var(--ch) * .42)}
-.sheet .cds.lg .lb{font-size:16pt}
-@media (max-width:700px){.sheet .cds.lg .em{font-size:34pt}.sheet .cds.lg .cd{min-height:0}}
+.sheet .cds.xl .cd{min-height:var(--ch);display:flex;flex-direction:column;justify-content:center}
+.sheet .cds.xl .pic{min-height:calc(var(--ch) - 16mm)}
+.sheet .cds.xl .em{font-size:calc(var(--ch) * var(--fs,.42))}
+.sheet .cds.xl .lb{font-size:16pt}
+@media (max-width:700px){.sheet .cds.xl .em{font-size:34pt}.sheet .cds.xl .cd{min-height:0}}
 @media (max-width:700px){.sheet .em{font-size:26pt}.seqb{gap:2px}.sheet .cds[style*="repeat(5"]{grid-template-columns:repeat(3,1fr)!important}.sheet .cds[style*="repeat(4"]{grid-template-columns:repeat(2,1fr)!important}}
 .tkh{font:700 1.05rem Georgia,"Times New Roman",serif;margin:18px 0 0}
 .tkn{margin:3.5mm 0 0;padding:2mm 3mm;border-radius:2.5mm;background:var(--tint);font-size:.95em}
@@ -490,7 +494,7 @@ function progInner(id){const L=["Not yet","Full help","Some help","Familiar plac
  return h}
 function upd(id){document.querySelectorAll('[data-pb="'+id+'"]').forEach(e=>e.innerHTML=progInner(id));refreshPrint(id)}
 function index(){
- let h='<h1>Tile guides</h1><p class="mut">Pick a skill to see what it means, how to check whether your child is already there, how to build it, how to fit it into the day, and what to do if it is hard. Not sure where to begin? Start with REG-1, then follow the skills marked Ready.</p><p class="lgd"><span class="lg"><i class="sw done"></i>Done enough</span><span class="lg"><i class="sw started"></i>Working on</span><span class="lg"><i class="sw ready"></i>Ready to start</span><span class="lg"><i class="sw locked"></i>Needs earlier skills</span></p>'+mapSw()+cf()+fbar()+'<div class="row" style="--h:200"><h2>Sensory behaviour guide</h2><p class="mut" style="margin:0 0 8px">What is my child telling me? Tap a behaviour to see why it may happen, what to do in the moment, everyday ideas, what to avoid and when to get help.</p><a class="chip" href="#sensory-guide"><b>?</b>Open the guide</a></div>';
+ let h='<h1>Tile guides</h1><p class="mut">Pick a skill to see what it means, how to check whether your child is already there, how to build it, how to fit it into the day, and what to do if it is hard. Not sure where to begin? Start with REG-1, then follow the skills marked Ready.</p><p class="lgd"><span class="lg"><i class="sw done"></i>Done enough</span><span class="lg"><i class="sw started"></i>Working on</span><span class="lg"><i class="sw ready"></i>Ready to start</span><span class="lg"><i class="sw locked"></i>Needs earlier skills</span></p>'+cf()+mapSw()+fbar()+'<div class="row" style="--h:200"><h2>Sensory behaviour guide</h2><p class="mut" style="margin:0 0 8px">What is my child telling me? Tap a behaviour to see why it may happen, what to do in the moment, everyday ideas, what to avoid and when to get help.</p><a class="chip" href="#sensory-guide"><b>?</b>Open the guide</a></div>';
  AR.filter(a=>isAc(a[0])===(MAPV==="acad")).forEach(a=>{h+='<div class="row arow" data-n="'+a[2]+'" style="--h:'+a[1]+'"><h2>'+a[0]+': '+a[2]+'</h2><div class="chips">';
   a[3].split("|").forEach((t,i)=>{const id=a[0]+"-"+(i+1);const ok=1;
    h+=ok?'<a class="chip '+cls(id)+'" data-id="'+id+'" href="#'+id.toLowerCase()+'"><b>'+(i+1)+'</b>'+t+'</a>':'<span class="chip soon"><b>'+(i+1)+'</b>'+t+'</span>'});
@@ -808,10 +812,10 @@ function shPage(id){const s=SH[id],pn=fv("sh-seq:preset","Washing hands");
  let h='<section class="paper sheet" style="--h:'+s.h+'"><div class="hd"><div class="big">'+s.ic+'</div><div><h2>'+s.t+'</h2><div class="sub">'+s.d+'</div></div></div>';
  h+='<div class="pbtns noprint">'+(s.kind==="seq"?'<label class="fil" style="display:inline-block">Routine <select class="fi" style="width:auto" data-shpre="1">'+Object.keys(s.p).map(x=>'<option'+(x===pn?" selected":"")+'>'+x+'</option>').join("")+'</select></label>':"")+'<button class="rbtn" data-shreset="'+id+'">Reset this sheet</button>'+(canPrint()?'<button class="rbtn" data-act="print">Print this sheet</button>':'<span class="mut" style="font-size:.85rem;align-self:center">To print, use Export, PDF.</span>')+'</div>';
  h+='<p class="tkn"><b>How to use.</b> '+s.how.join(" ")+'</p>';
- if(s.kind==="cards"){const rows=Math.ceil(s.cards.length/s.cols),ch=Math.floor(168/rows)-3;h+=shGrid(id,"c",s.cards,s.cols).replace('<div class="cds"','<div class="cds lg"').replace('style="','style="--ch:'+ch+'mm;')}
+ if(s.kind==="cards"){const rows=Math.ceil(s.cards.length/s.cols),ch=Math.floor(168/rows)-3;h+=shGrid(id,"c",s.cards,s.cols).replace('<div class="cds"','<div class="cds xl"').replace('style="','style="--ch:'+ch+'mm;--fs:'+(s.fs||.42)+';')}
  else if(s.kind==="sort")h+='<div class="two" style="margin-top:3.5mm">'+[0,1].map(i=>'<div class="bx">'+shIn(id,"b"+i,s.b[i],"bl")+'</div>').join("")+'</div><p class="cut">Cut out the cards below, then sort them</p>'+shGrid(id,"c",s.cards,4);
  else if(s.kind==="seq"){const st=s.p[pn]||s.p["Washing hands"];h+='<div class="seqb">'+[0,1,2,3,4].map(i=>'<div><div class="bx sq"><span class="no">'+(i+1)+'</span></div><span class="wd">'+["First","Next","Then","Next","Last"][i]+'</span></div>').join("")+'</div><p class="cut">Cut out the cards, mix them up, then put them in order</p>'+shGrid(id,"c",[0,1,2,3,4].map(i=>st[i]||["",""]),5)}
- else if(s.kind==="choice")h+='<p class="cut">'+shIn(id,"hd","I want…","bl")+'</p><div class="cds big">'+s.main.map((c,i)=>shCard(id,"m"+i,c[0],c[1],1)).join("")+'</div><p class="cut">Spare cards. Cut them out and swap in what he likes</p>'+shGrid(id,"s",s.spare,3);
+ else if(s.kind==="choice")h+='<p class="cut">'+shIn(id,"hd","I want…","bl")+'</p><div class="cds three">'+s.main.map((c,i)=>shCard(id,"m"+i,c[0],c[1],1)).join("")+'</div><p class="cut">Spare cards. Cut them out and swap in what he likes</p>'+shGrid(id,"s",s.spare,3);
  else if(s.kind==="ft")h+='<div class="two" style="margin-top:3.5mm"><div><p class="cut" style="margin:0">'+shIn(id,"h1","FIRST","bl")+'</p><div class="cds" style="grid-template-columns:1fr">'+shCard(id,"f",s.f[0],s.f[1],1)+'</div></div><div><p class="cut" style="margin:0">'+shIn(id,"h2","THEN","bl")+'</p><div class="cds" style="grid-template-columns:1fr">'+shCard(id,"t",s.t2[0],s.t2[1],1)+'</div></div></div><p class="cut">Spare cards. Cut them out and use them in FIRST and THEN</p>'+shGrid(id,"s",s.spare,3);
  else if(s.kind==="tf")h+='<div class="two" style="margin-top:3.5mm">'+[0,1].map(i=>'<div><p class="cut" style="margin:0">'+shIn(id,"t"+i,"Frame "+(i+1),"bl")+'</p><div class="tfr">'+'<i></i>'.repeat(10)+'</div></div>').join("")+'</div><p class="cut">Cut out the number cards</p>'+shGrid(id,"c",s.cards,5);
  else if(s.kind==="nl"){const row=(a,b)=>'<div class="nlg">'+Array.from({length:b-a+1},(_,i)=>'<span>'+(a+i)+'</span>').join("")+'</div>';h+='<p class="cut">Cut along the lines. Tape the strips end to end</p>'+row(0,10)+row(10,20)+'<p class="cut">His own strip: type or write numbers</p><div class="nlg">'+Array.from({length:11},(_,i)=>shIn(id,"n"+i,"","nb")).join("")+'</div>'}
@@ -949,8 +953,8 @@ Object.assign(SH,{
 "words":{t:"Picture and word cards",ic:"9",h:350,d:"First words with pictures",kind:"cards",cols:3,how:["Cut out the cards. Match words to pictures, or read the word and find the thing.","Start with 3 or 4 cards, then add more.","Type your own words, or add his photos.","Use words from his own life and home language."],cards:[["🐱","cat"],["🐶","dog"],["☀️","sun"],["👩","mum"],["👨","dad"],["🚌","bus"],["☕","cup"],["🧢","hat"],["🖊️","pen"],["🎒","bag"],["🍎","apple"],["⭐","star"]]},
 "letters":{t:"Letter and sound cards",ic:"10",h:15,d:"Letters with a picture that starts with the sound",kind:"cards",cols:3,how:["Cut out the cards and put 3 or 4 on the table.","Say the sound, not the name: “mmm”.","He points to the letter, or finds the picture that starts with it.","Start with the letters in his name."],cards:[["m","mango 🥭"],["s","sun ☀️"],["a","apple 🍎"],["t","tiger 🐯"],["p","pen 🖊️"],["i","ice cream 🍦"],["n","nut 🥜"],["d","dog 🐶"],["c","cat 🐱"],["g","grapes 🍇"],["b","ball ⚽"],["r","rain 🌧️"]]},
 "clocks":{t:"Clock cards",ic:"11",h:260,d:"Match times to the daily routine",kind:"cards",cols:3,how:["Cut out the cards.","Match a clock card to a moment in the picture schedule, such as lunch at 1.","Start with 3 times he uses every day.","Type your own words, such as “school bus”."],cards:[["🕐","1 o’clock"],["🕑","2 o’clock"],["🕒","3 o’clock"],["🕓","4 o’clock"],["🕔","5 o’clock"],["🕕","6 o’clock"],["🕖","7 o’clock"],["🕗","8 o’clock"],["🕘","9 o’clock"],["🕙","10 o’clock"],["🕚","11 o’clock"],["🕛","12 o’clock"]]},
-"money":{t:"Money cards (₹)",ic:"12",h:120,d:"Coins and notes, for shop play",kind:"cards",cols:3,how:["Cut out the cards, and use them next to real coins and notes.","Match each card to the real coin or note.","Play shop: pay with the cards, then with real money.","Start with ₹1, ₹2, ₹5 and ₹10."],cards:[["₹1","one rupee"],["₹2","two rupees"],["₹5","five rupees"],["₹10","ten rupees"],["₹20","twenty rupees"],["₹50","fifty rupees"],["₹100","one hundred rupees"],["₹200","two hundred rupees"],["₹500","five hundred rupees"]]},
-"shapes":{t:"Shape cards",ic:"13",h:330,d:"Name, match and find shapes",kind:"cards",cols:3,how:["Cut out the cards.","Match them to shapes around the house: a plate, a window, a roti.","Go on a shape hunt and sort what you find.","Use them to make patterns: circle, square, circle, square."],cards:[["⚪","circle"],["⬜","square"],["🔺","triangle"],["⭐","star"],["🔷","diamond"],["❤️","heart"]]}});
+"money":{t:"Money cards (₹)",ic:"12",h:120,d:"Coins and notes, for shop play",kind:"cards",cols:3,fs:.26,how:["Cut out the cards, and use them next to real coins and notes.","Match each card to the real coin or note.","Play shop: pay with the cards, then with real money.","Start with ₹1, ₹2, ₹5 and ₹10."],cards:[["₹1","one rupee"],["₹2","two rupees"],["₹5","five rupees"],["₹10","ten rupees"],["₹20","twenty rupees"],["₹50","fifty rupees"],["₹100","one hundred rupees"],["₹200","two hundred rupees"],["₹500","five hundred rupees"]]},
+"shapes":{t:"Shape cards",ic:"13",h:330,d:"Name, match and find shapes",kind:"cards",cols:3,how:["Cut out the cards.","Match them to shapes around the house: a plate, a window, a roti.","Go on a shape hunt and sort what you find.","Use them to make patterns: circle, square, circle, square."],cards:[["🔴","circle"],["🟦","square"],["🔺","triangle"],["⭐","star"],["🔷","diamond"],["❤️","heart"]]}});
 Object.assign(SHT,{"RD-2":["letters"],"RD-3":["words"],"RD-4":["words"],"WR-2":["letters"],"WR-3":["words"],"NM-1":["tenframe"],"NM-2":["tenframe","numberline"],"NM-3":["tenframe","numberline"],"NM-4":["numberline","money"],"ML-1":["shapes"],"ML-3":["clocks"],"ML-4":["money"],"LG-2":["words"],"WK-2":["sort"],"HB-2":["ft"],"HB-4":["request"],"HB-5":["seq"]});
 function sgHTML(){return '<div class="sg"><h1>What is my child telling me?</h1><p>Tap a behaviour. These are possible reasons, not a diagnosis, and every child is different.</p><p>A sudden change can mean pain or illness, so see a doctor.</p><div id="sg-grid"></div><dialog id="sg-d"><header id="sg-h"><h2 id="sg-t"></h2><button class="x" onclick="document.getElementById(\'sg-d\').close()">Close</button></header><div id="sg-body"></div></dialog></div>'}
 function sgInit(){
@@ -1060,7 +1064,7 @@ g.removeAttribute('id');g.innerHTML='';
 G.forEach((c,k)=>{const head=document.createElement('h3');head.textContent=c[0];const box=document.createElement('div');box.className='grid';g.append(head,box);B.forEach((b,i)=>{if(grp[i]!==k)return;const e=document.createElement('button');e.className='tile';e.style.background=`var(--${b[1]})`;e.textContent=b[0];e.onclick=()=>show(i);box.append(e)})});
 d.onclick=e=>{if(e.target===d)d.close()};d.addEventListener('close',dlgClosed);
 window.sgShow=show}
-const kindOf=h=>{const k=(h||"").replace(/^#/,"").toUpperCase();return !k?"home":(k==="PROGRESS"||k==="SENSORY-GUIDE"||k==="ABOUT"||k==="TOOLKIT")?"tab":"page"};
+const kindOf=h=>{const k=(h||"").replace(/^#/,"").toUpperCase();return !k?"home":(k==="PROGRESS"||k==="SENSORY-GUIDE"||k==="ABOUT"||k==="TOOLKIT"||k==="SHEETS")?"tab":/^SHEET-/.test(k)?"sub":"page"};
 let skipPop=0,pend=null,curKey="HOME";const SP={};
 const curD=()=>(history.state&&typeof history.state.d==="number")?history.state.d:(location.hash.length>1?1:0);
 const baseUrl=()=>location.href.split("#")[0];
@@ -1076,6 +1080,7 @@ function go(h){h=(h||"").replace(/^#/,"");const to=h?"#"+h:"",cur=location.hash=
    else if(d===1){history.replaceState({d:1},"",to);route(false)}
    else{pend=to;history.go(-(d-1))}
    return}
+  if(tk==="sub"){if(ck==="sub")history.replaceState({d:d},"",to);else history.pushState({d:d+1},"",to);route(false);return}
   if(d===0)history.pushState({d:1},"",to);
   else if(ck==="tab")history.pushState({d:d+1},"",to);
   else history.replaceState({d:d},"",to);
