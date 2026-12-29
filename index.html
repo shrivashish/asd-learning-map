@@ -490,9 +490,9 @@ function refreshPrint(id){document.querySelectorAll('.paper[data-id="'+id+'"]').
 const DLK=[["EF-2","DL-5","sorting laundry"],["EF-3","DL-3","handwashing in order"],["AC-2","COM-3","choosing from written words"],["NM-1","DL-5","setting the table"],["NM-2","DL-2","fetching the number of spoons asked for"],["NM-3","DL-5","adding and removing cups at the table"],["ML-2","DL-5","measuring a cup of rice"],["ML-3","DL-4","following a clock in a routine"],["ML-4","DL-6","paying at a shop with you"],["RD-3","DL-4","reading a routine chart"],["WR-3","DL-5","adding to the shopping list"]];
 function progInner(id){const L=["Not yet","Full help","Some help","Familiar places","Any setting"],l=lv(id),m=M[id]||{},un=IDS.filter(x=>allNeeds(x).includes(id)).slice(0,10),nd=allNeeds(id).filter(c=>lv(c)<2),pin=F.includes(id);
  let h='<div class="lvs">'+L.map((t,i)=>'<button data-id="'+id+'" data-lv="'+i+'" class="'+(l===i?"on":"")+'">'+i+' '+t+'</button>').join("")+'</div>';
- h+='<p>'+(l>=3?"Done enough. Move on, and keep practising it in daily life.":l===2?"You can practise the next skills below at any time. Keep practising this one too; level 3 marks it done.":"Aim for level 2 to start the next skills, and level 3 to call this one done.")+'</p>';
+ h+='<p>'+(l>=3?"Done enough. Move on, and keep practising it in daily life.":l===2?"You can practise the next skills below at any time. Keep practising this one too; level 3 marks it done.":"You can practise other skills at any time. Aim for level 3 to call this one done.")+'</p>';
  if(nd.length)h+='<p>These may help first: '+nd.map(c=>'<a href="#'+c.toLowerCase()+'">'+c+'</a>').join(", ")+'</p>';
- if(un.length)h+='<p>Next skills this opens: '+un.map(x=>'<a href="#'+x.toLowerCase()+'">'+x+(ready(x)?" (ready)":"")+'</a>').join(", ")+'</p>';
+ if(un.length)h+='<p>Related next skills: '+un.map(x=>'<a href="#'+x.toLowerCase()+'">'+x+(ready(x)?" (ready)":"")+'</a>').join(", ")+'</p>';
  const dl=DLK.filter(x=>x[0]===id||x[1]===id);if(dl.length)h+='<p>Practise in daily life: '+dl.map(x=>{const o=x[0]===id?x[1]:x[0];return '<a href="#'+o.toLowerCase()+'">'+o+'</a> ('+x[2]+')'}).join(", ")+'</p>';
  if(/^(NM|ML)-/.test(id))h+='<p>Real objects, number lines, money and a calculator are all fine to use.</p>';
  if(id.startsWith("WR-"))h+='<p>Typing, tapping letters or choosing symbols also counts as writing.</p>';
@@ -550,7 +550,7 @@ function sgLinks(name){return askLinks("My autistic child is showing this sensor
 function nextBox(){const prog=IDS.filter(i=>lv(i)===1||lv(i)===2),n=i=>IDS.filter(x=>allNeeds(x).includes(i)).length,
  words=(me("goal")+" "+me("loves")).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!["want","like","with","that","them","this","some","more","loves"].includes(w)),hit=i=>words.find(w=>(title(i)+" "+(KW[i]||"")).toLowerCase().includes(w)),
  rdy=IDS.filter(i=>!lv(i)&&ready(i)).sort((a,b)=>!!hit(b)-!!hit(a)||n(b)-n(a)),pick=prog.slice(0,2).map(i=>[i,"already started: keep going"]);
- rdy.forEach(i=>{if(pick.length<3)pick.push([i,(hit(i)?"matches your word “"+hit(i)+"”; ":"")+"helps open "+n(i)+" other skill"+(n(i)===1?"":"s")])});
+ rdy.forEach(i=>{if(pick.length<3)pick.push([i,(hit(i)?"matches your word “"+hit(i)+"”; ":"")+"supports "+n(i)+" other skill"+(n(i)===1?"":"s")])});
  return '<div class="row noprint"><h2>Try next</h2>'+pick.map(p=>'<p style="margin:4px 0"><a href="#'+p[0].toLowerCase()+'">'+p[0]+' '+title(p[0])+'</a> <span class="mut">('+p[1]+')</span></p>').join("")+'<p class="mut" style="margin:4px 0 0">Suggestions from your levels, with your goal and interests as tie-breakers. You can open any tile. Choose what matters to your family.</p></div>'}
 const MEF=[["name","Name or nickname"],["talk","How he communicates"],["loves","What he loves"],["hard","What upsets him"],["calm","What calms him"],["health","Allergies, medicines, safety needs"],["contact","Who to call"],["goal","Our own goal now"]];
 const me=k=>String(FLL["me:"+k]||"");
@@ -558,7 +558,7 @@ function meBox(){return '<div class="row noprint"><h2>About my child (optional)<
 function histBox(){const a=[];IDS.forEach(i=>{const h=(M[i]||{}).h;if(Array.isArray(h))h.forEach(x=>a.push([String(x[0]),i,+x[1]]))});a.sort((x,y)=>y[0].localeCompare(x[0]));
  return '<div class="row noprint"><h2>Recent changes</h2>'+(a.length?a.slice(0,15).map(x=>'<p style="margin:2px 0">'+esc(x[0])+': '+x[1]+' '+title(x[1])+', level '+x[2]+'</p>').join(""):'<p class="mut">Level changes will appear here.</p>')+'</div>'}
 const INC=f=>FLL['me:inc:'+f]!==undefined?FLL['me:inc:'+f]==='1':!['health','contact','goal'].includes(f);
-function handover(){return '<section class="paper" style="padding:14mm;box-sizing:border-box;background:#fff;color:#111;overflow-wrap:anywhere"><h1>Caregiver handover</h1>'+MEF.filter(f=>INC(f[0])).map(f=>'<p><b>'+f[1]+':</b> '+(esc(me(f[0]).slice(0,200))||"________________")+'</p>').join("")+'<p>Speak calmly, give him time, and accept any way he communicates. In an emergency in India call 112.</p></section><div class="row noprint"><p>Choose what to share:</p>'+MEF.map(f=>'<label style="display:block"><input type="checkbox" data-inc="'+f[0]+'"'+(INC(f[0])?' checked':'')+'> '+f[1]+'</label>').join("")+'<a href="#progress">Back to edit</a></div>'}
+function handover(){return '<section class="paper" style="padding:14mm;box-sizing:border-box;background:#fff;color:#111;overflow-wrap:anywhere"><h1>Caregiver handover</h1>'+MEF.filter(f=>INC(f[0])).map(f=>'<p><b>'+f[1]+':</b> '+(esc(me(f[0]).slice(0,200))+(me(f[0]).length>200?"…":"")||"________________")+'</p>').join("")+'<p>Speak calmly, give him time, and accept any way he communicates. In an emergency in India call 112.</p></section><div class="row noprint">'+(MEF.some(f=>INC(f[0])&&me(f[0]).length>200)?'<p class="warnbox"><b>Some text is cut short on the printed page:</b> '+MEF.filter(f=>INC(f[0])&&me(f[0]).length>200).map(f=>f[1]).join(", ")+'. Shorten it before sharing.</p>':"")+'<p>Choose what to share:</p>'+MEF.map(f=>'<label style="display:block"><input type="checkbox" data-inc="'+f[0]+'"'+(INC(f[0])?' checked':'')+'> '+f[1]+'</label>').join("")+'<a href="#progress">Back to edit</a></div>'}
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.inc;if(k){FLL['me:inc:'+k]=e.target.checked?'1':'0';saveL();render()}});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.me;if(k){FLL["me:"+k]=e.target.value;saveL()}});
 function progressView(){
@@ -596,6 +596,11 @@ function bkMsg(t){const e=document.getElementById("bkm");if(e)e.textContent=t}
 const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 function clean(o){const P2={},M2={};IDS.forEach(i=>{const l=obj(o.P)[i];if([1,2,3,4].includes(l))P2[i]=l;const m=obj(obj(o.M)[i]);['n','s','u'].forEach(k=>{if(k in m&&(typeof m[k]!=='string'||m[k].length>5000))delete m[k]});if('b'in m&&![0,1,2,3,4].includes(m.b))delete m.b;if('h'in m)m.h=(Array.isArray(m.h)?m.h:[]).filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&[0,1,2,3,4].includes(x[1])).slice(-200);if(Object.keys(m).length)M2[i]=m});return{P:P2,M:M2,F:(Array.isArray(o.F)?o.F:[]).filter(x=>IDS.includes(x)),L:Object.fromEntries(Object.entries(obj(o.L)).filter(([k,v])=>typeof v==='string'&&v.length<3e6))}}
 let pendR=null;
+const FAILMSG={rolled:"Saving failed. Your earlier data is unchanged.",broken:"Saving failed and the earlier data could not all be written back. Do not clear anything: free some space, then press Undo last restore."};
+function writeData(d){const K=["tg1","tg2","tg3","tg4"];let before,next;
+ try{before=K.map(k=>localStorage.getItem(k));next=[d.P,d.M,{f:d.F,l:LAST},d.L].map(v=>JSON.stringify(v));K.forEach((k,i)=>localStorage.setItem(k,next[i]))}
+ catch(x){let ok=!!before;if(before)K.forEach((k,i)=>{try{before[i]===null?localStorage.removeItem(k):localStorage.setItem(k,before[i])}catch(y){ok=false}});return ok?"rolled":"broken"}
+ P=d.P;M=d.M;F=d.F;FLL=d.L;return"ok"}
 function restore(txt){let o;try{o=JSON.parse(txt)}catch(x){return bkMsg("That is not a valid backup. Nothing was changed.")}
  if(txt.length>1e7||!o||o.app!=="learning-map"||o.v!==1||!o.P||typeof o.P!=="object")return bkMsg("That is not a Learning Map backup. Nothing was changed.");
  const ob=x=>x&&typeof x==="object"&&!Array.isArray(x);
@@ -608,12 +613,10 @@ function restore(txt){let o;try{o=JSON.parse(txt)}catch(x){return bkMsg("That is
  if(bad.length)return bkMsg("This backup has "+bad.length+" invalid item(s), for example "+bad.slice(0,3).join(", ").slice(0,100)+". Nothing was changed.");
  pendR=c;const e=document.getElementById("bkm");if(e)e.innerHTML='This replaces the progress and notes on this device with '+Object.keys(pendR.P).length+' skill levels. <button class="rbtn" data-x="yes">Replace my progress</button>'}
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-x]");if(!b)return;
- if(b.dataset.x==="undo"){let u;try{u=JSON.parse(localStorage.getItem("tgUndo"))}catch(x){}if(!u)return bkMsg("There is no earlier copy to bring back.");P=u.P;M=u.M;F=u.F;FLL=u.L;save();saveM();saveF();saveL();return bkMsg("Brought back the data from before the last restore.")}
+ if(b.dataset.x==="undo"){let u;try{u=JSON.parse(localStorage.getItem("tgUndo"))}catch(x){}if(!u||!u.P)return bkMsg("There is no earlier copy to bring back.");
+  const w=writeData(u);if(w!=="ok")return bkMsg(FAILMSG[w]);try{localStorage.removeItem("tgUndo")}catch(x){}render();return bkMsg("Brought back the data from before the last restore.")}
  if(["del","notes"].includes(b.dataset.x))try{localStorage.removeItem("tgUndo")}catch(x){}
- if(b.dataset.x==="yes"&&pendR){try{localStorage.setItem("tgUndo",JSON.stringify({P,M,F,L:FLL}))}catch(x){return bkMsg("Could not keep an undo copy, so nothing was changed. Save a backup file and free some space.")}const old=JSON.parse(localStorage.getItem("tgUndo")),put=d=>{P=d.P;M=d.M;F=d.F;FLL=d.L;save();saveM();saveF();saveL()},real=Storage.prototype.setItem;let fail=0;
- Storage.prototype.setItem=function(k,v){try{return real.call(this,k,v)}catch(x){fail=1;throw x}};put(pendR);pendR=null;
- if(fail){put(old);Storage.prototype.setItem=real;return bkMsg("Saving failed, so your earlier data was put back. Check Progress; if it looks wrong, press Undo last restore.")}
- Storage.prototype.setItem=real;bkMsg("Restored. Check Home and Progress.")}
+ if(b.dataset.x==="yes"&&pendR){try{localStorage.setItem("tgUndo",JSON.stringify({P,M,F,L:FLL}))}catch(x){return bkMsg("Could not keep an undo copy, so nothing was changed. Save a backup file and free some space.")}const w=writeData(pendR);pendR=null;if(w!=="ok")return bkMsg(FAILMSG[w]);render();bkMsg("Restored. Check Home and Progress.")}
  if(b.dataset.x==="notes"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete all tile notes";return}Object.keys(M).forEach(i=>delete M[i].n);saveM();b.textContent="Tile notes deleted";delete b.dataset.sure}
  if(b.dataset.x==="del"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete Toolkit details";return}Object.keys(FLL).forEach(k=>{if(TK[k.split(":")[0]]||k.startsWith("me:"))delete FLL[k]});saveL();b.textContent="Toolkit details deleted";delete b.dataset.sure}});
 function summary(){let t="Autism Learning Map progress ("+today()+")\n";
