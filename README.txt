@@ -1,6 +1,6 @@
 Autism Learning Map: Tile Guides (PWA)
 
-Files: index.html, stories.js, manifest.webmanifest, sw.js, icons/
+Files: index.html, stories.js, cards.js, manifest.webmanifest, sw.js, icons/
 
 A PWA must be served over HTTPS (localhost also works for testing). Opening index.html from a folder will work as a normal page but will not install.
 
@@ -15,7 +15,7 @@ Install:
 - Desktop (Chrome/Edge): install icon in the address bar.
 
 After the first visit it works offline. Progress levels are saved on that device and browser only.
-This package uses cache learning-map-v29. Only when you ship further changes, bump CACHE in sw.js to v30.
+This package uses cache learning-map-v31. Only when you ship further changes, bump CACHE in sw.js to v32.
 
 Updates: when you upload new files, people who already installed the app see an
 "Update available. Tap to refresh." bar at the top. Bump the CACHE name in sw.js each time.
