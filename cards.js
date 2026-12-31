@@ -18,6 +18,7 @@ const SQ=[
 let sqN=0,sqDone=new Set();
 let VC={mine:[],sched:[],ft:[],done:[],hi:false},vcMode="show",vcSel=new Set();
 try{Object.assign(VC,JSON.parse(localStorage.getItem("lm_vc")||"{}"))}catch(e){}
+for(const k of ["mine","sched","ft","done"])if(!Array.isArray(VC[k]))VC[k]=[];
 const vcSave=()=>{try{localStorage.setItem("lm_vc",JSON.stringify(VC));return true}catch(e){alert("Could not save on this device.");return false}};
 const vcGroups=()=>{const g={};if(VC.mine.length)g["My cards"]=VC.mine;for(const k in VC_G)g[k]=VC_G[k].split(";").map(x=>{const[p,en,hi]=x.split("|");return{id:en,p,en,hi}});return g};
 const vcFind=id=>Object.values(vcGroups()).flat().find(c=>c.id===id);
@@ -28,8 +29,8 @@ function sqPage(){const t=x=>x.split("|")[VC.hi?1:0],steps=SQ[sqN][1].split(";")
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(!b)return;const a=b.dataset.sq;
  if(a==="print")return window.print();
  if(a==="hi"){VC.hi=!VC.hi;vcSave()}else if(a==="reset")sqDone.clear();else if(a[0]==="t"){const i=+a.slice(1);sqDone.has(i)?sqDone.delete(i):sqDone.add(i)}else{sqN=+a;sqDone.clear()}
- const y=scrollY;app.innerHTML=sqPage();for(const n of app.children)n.style.animation='none';scrollTo(0,y)});
-function vcPage(){const m=vcMode,btn=(a,t,on)=>'<button class="rbtn'+(on?' on':'')+'" data-vc="'+a+'">'+t+'</button>';
+ redraw(sqPage())});
+function vcPage(){const m=vcMode,btn=(a,t,on)=>'<button class="rbtn'+(on?' on':'')+'"'+(on===undefined?'':' aria-pressed="'+on+'"')+' data-vc="'+a+'">'+t+'</button>';
  const list=(m==="ft"?VC.ft:VC.sched).map(vcFind);
  let board="";
  if(m==="ft")board='<div class="vc-ft">'+[0,1].map(i=>'<div><small>'+["First","Then"][i]+'</small><div class="vc-card">'+(list[i]?vcFace(list[i]):'<span>?</span>')+'</div></div>').join("")+'</div>';
@@ -39,9 +40,10 @@ function vcPage(){const m=vcMode,btn=(a,t,on)=>'<button class="rbtn'+(on?' on':'
  return visPivot("CARDS")+'<div class="vc-bar noprint">'+[["show","Show"],["print","Print"],["ft","First–then"],["sched","Schedule"],["edit","My cards"]].map(x=>btn("m-"+x[0],x[1],m===x[0])).join("")+btn("hi",VC.hi?"English":"हिन्दी")+'</div><p class="mut noprint">'+hint+'</p>'+printing+board
  +'<div class="noprint">'+(m==="print"?btn("print","Print "+vcSel.size+(vcSel.size===1?" card":" cards")):"")+(m==="ft"||m==="sched"?btn("print","Print board")+btn("clear","Clear"):"")
  +(m==="edit"?'<p><input id="vcName" placeholder="Word, e.g. Nani" maxlength="30"> <label class="rbtn">Choose photo<input type="file" accept="image/*" id="vcPhoto" hidden></label></p><p>'+btn("export","Save my cards to a file")+' <label class="rbtn">Load from file<input type="file" accept=".json" id="vcLoad" hidden></label></p>':"")
- +Object.entries(vcGroups()).filter(g=>m!=="edit"||g[0]==="My cards").map(([g,l])=>'<h2>'+g+'</h2><div class="vc-grid">'+l.map(c=>'<button class="vc-card'+(m==="print"&&vcSel.has(c.id)?' sel':'')+'" data-card="'+esc(c.id)+'">'+vcFace(c)+'</button>').join("")+'</div>').join("")+'</div>'}
-const vcDraw=()=>{const y=scrollY;app.innerHTML=vcPage();for(const n of app.children)n.style.animation='none';scrollTo(0,y)};
-function vcBig(c){const d=document.createElement("button");d.className="vc-big noprint";d.innerHTML=vcFace(c)+'<small>Tap to close</small>';d.onclick=()=>d.remove();document.body.appendChild(d)}
+ +Object.entries(vcGroups()).filter(g=>m!=="edit"||g[0]==="My cards").map(([g,l])=>'<h2>'+g+'</h2><div class="vc-grid">'+l.map(c=>'<button class="vc-card'+(m==="print"&&vcSel.has(c.id)?' sel':'')+'" data-card="'+esc(c.id)+'"'+(m==="print"?' aria-pressed="'+vcSel.has(c.id)+'"':'')+'>'+vcFace(c)+'</button>').join("")+'</div>').join("")+'</div>'}
+function redraw(html){const y=scrollY,a=document.activeElement,key=a&&["data-card","data-vc","data-sq","data-i"].filter(k=>a.hasAttribute(k)).map(k=>"["+k+'="'+CSS.escape(a.getAttribute(k))+'"]').join("");app.innerHTML=html;for(const n of app.children)n.style.animation='none';scrollTo(0,y);if(key)app.querySelector(key)?.focus({preventScroll:true})}
+const vcDraw=()=>redraw(vcPage());
+function vcBig(c){const d=document.createElement("button");d.className="vc-big noprint";d.innerHTML=vcFace(c)+'<small>Tap to close</small>';const from=document.activeElement;d.onclick=()=>{d.remove();from.focus()};d.onkeydown=e=>{if(e.key==="Escape")d.click();if(e.key==="Tab")e.preventDefault()};document.body.appendChild(d);d.focus()}
 addEventListener("hashchange",()=>document.querySelector(".vc-big")?.remove());
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vc],[data-card]");if(!b)return;
  const id=b.dataset.card,a=b.dataset.vc,i=+b.dataset.i;
@@ -59,9 +61,21 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-vc],[data-
  else if(a==="clear"){if(vcMode==="ft")VC.ft=[];else{VC.sched=[];VC.done=[]}}
  else if(a==="export"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(VC.mine)],{type:"application/json"}));l.download="my-visual-cards.json";l.click();return}
  vcSave();vcDraw()});
-const vcAdd=c=>{VC.mine.push(c);if(!vcSave())VC.mine.pop();vcDraw()};
+const VC_MAX=60;
+/* Returns clean cards, or a message saying why the list is refused. All or nothing. */
+function vcCheck(list){if(!Array.isArray(list))return "This is not a visual card file.";if(list.length>VC_MAX)return "Too many cards. The limit is "+VC_MAX+".";
+ const out=[];for(const c of list){if(!c||typeof c.id!=="string"||!/^my[\w-]{1,40}$/.test(c.id)||typeof c.en!=="string"||!c.en.trim()||c.en.length>30||typeof c.img!=="string"||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(c.img))return "A card in this file is damaged or not valid.";if(c.img.length>100000)return "A picture in this file is too large.";out.push({id:c.id,en:c.en,img:c.img})}return out}
+/* Adds cards without replacing any. Saves first, changes memory only if saving worked. */
+function vcMerge(inc){const mine=[...VC.mine];let added=0;for(const c of inc){if(mine.some(m=>m.en===c.en&&m.img===c.img))continue;let id=c.id,n=1;while(mine.some(m=>m.id===id))id=c.id.slice(0,36)+"-"+n++;mine.push({...c,id});added++}
+ if(mine.length>VC_MAX)return{error:"You can keep up to "+VC_MAX+" of your own cards. Delete some first."};
+ try{localStorage.setItem("lm_vc",JSON.stringify({...VC,mine}))}catch(e){return{error:"There is not enough space on this device. Your cards are unchanged."}}
+ VC.mine=mine;return{added}}
+const vcAdd=c=>{const r=vcMerge([c]);if(r.error)alert(r.error);vcDraw()};
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];if(!f)return;
- if(t.id==="vcPhoto"){const name=document.getElementById("vcName").value.trim()||"My card",img=new Image();
-  img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(img.width,img.height);c.width=c.height=240;c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(img.src);vcAdd({id:"my"+Date.now(),en:name,img:c.toDataURL("image/jpeg",.75)})};
-  img.src=URL.createObjectURL(f)}
- if(t.id==="vcLoad")f.text().then(x=>{JSON.parse(x).forEach(c=>{if(typeof c.en==="string"&&String(c.img).startsWith("data:image/")&&!VC.mine.some(m=>m.id===c.id))VC.mine.push({id:String(c.id),en:c.en,img:c.img})});vcSave();vcDraw()}).catch(()=>alert("That file could not be read."))});
+ if(t.id==="vcPhoto"){const name=document.getElementById("vcName").value.trim()||"My card",img=new Image();t.value="";
+  img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(img.width,img.height);c.width=c.height=240;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,240,240);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(img.src);vcAdd({id:"my"+Date.now(),en:name,img:c.toDataURL("image/jpeg",.75)})};
+  img.onerror=()=>alert("That picture could not be opened. Try a JPG or PNG photo.");img.src=URL.createObjectURL(f)}
+ if(t.id==="vcLoad"){t.value="";if(f.size>7e6)return alert("That file is too large. Nothing was changed.");
+  f.text().then(x=>{let data;try{data=JSON.parse(x)}catch(e){return alert("That file could not be read. Nothing was changed.")}
+   const list=vcCheck(data);if(typeof list==="string")return alert(list+" Nothing was changed.");
+   const r=vcMerge(list);alert(r.error||("Added "+r.added+" card(s). "+(list.length-r.added)+" already on this device."));vcDraw()})}});
