@@ -1,4 +1,4 @@
-# Review status (baseline f3a88e9, cache v33)
+# Review status (baseline f3a88e9, cache v34)
 
 | ID | Finding | Status | Code evidence | Test result |
 |----|---------|--------|---------------|-------------|
@@ -8,6 +8,10 @@
 | 5 | Emoji cards | DESIGN TRADE-OFF, unchanged | Custom photos cover unclear symbols | Photo upload and unreadable file: passed |
 | 6 | Printing | CONFIRMED (small cards, no margin on page 2), fixed | print CSS, `@page vc` | A4 PDFs of cards (2 pages, Hindi, photo), first-then, schedule, steps and a story inspected |
 | 7 | Keyboard and state | CONFIRMED (focus lost on redraw), fixed | cards.js `redraw`, `vcBig`, `aria-pressed` | Focus and pressed state kept on card selection; no sideways scroll at 320px |
+
+| 8 | Failed card rollback after failed progress write (commit 8b52312) | CONFIRMED, fixed | index.html `undoCards`, restore handler. Old code ignored the `vcSave()` result, said data was unchanged, and left memory and storage different | `tests/restore_rollback.py`: before fix 1 pass, 3 fail; after fix 4 pass |
+
+If rollback fails, the added cards stay (merge only adds, so earlier cards are kept) and the message says so. If the app closes between the card save and the progress write, the added cards also stay.
 
 ## Not tested
 Real phones, Safari/iOS printing, screen readers, 200% zoom, emoji on other platforms, service-worker update prompt. A4 landscape: the app's page rule keeps portrait.

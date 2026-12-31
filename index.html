@@ -617,6 +617,8 @@ function writeData(d){const K=["tg1","tg2","tg3","tg4"];let before,next;
  try{before=K.map(k=>localStorage.getItem(k));next=[d.P,d.M,{f:d.F,l:LAST},d.L].map(v=>JSON.stringify(v));K.forEach((k,i)=>localStorage.setItem(k,next[i]))}
  catch(x){let ok=!!before;if(before)K.forEach((k,i)=>{try{before[i]===null?localStorage.removeItem(k):localStorage.setItem(k,before[i])}catch(y){ok=false}});return ok?"rolled":"broken"}
  P=d.P;M=d.M;F=d.F;FLL=d.L;return"ok"}
+/* Puts lm_vc back exactly as it was, and checks that it happened. */
+function undoCards(raw){try{raw===null?localStorage.removeItem("lm_vc"):localStorage.setItem("lm_vc",raw);return localStorage.getItem("lm_vc")===raw}catch(x){return false}}
 function restore(txt){let o;try{o=JSON.parse(txt)}catch(x){return bkMsg("That is not a valid backup. Nothing was changed.")}
  if(txt.length>1e7||!o||o.app!=="learning-map"||o.v!==1||!o.P||typeof o.P!=="object")return bkMsg("That is not a Learning Map backup. Nothing was changed.");
  const ob=x=>x&&typeof x==="object"&&!Array.isArray(x);
@@ -633,7 +635,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-x]");if(
  if(b.dataset.x==="undo"){let u;try{u=JSON.parse(localStorage.getItem("tgUndo"))}catch(x){}if(!u||!u.P)return bkMsg("There is no earlier copy to bring back.");
   const w=writeData(u);if(w!=="ok")return bkMsg(FAILMSG[w]);try{localStorage.removeItem("tgUndo")}catch(x){}render();return bkMsg("Brought back the data from before the last restore.")}
  if(["del","notes"].includes(b.dataset.x))try{localStorage.removeItem("tgUndo")}catch(x){}
- if(b.dataset.x==="yes"&&pendR){try{localStorage.setItem("tgUndo",JSON.stringify({P,M,F,L:FLL}))}catch(x){return bkMsg("Could not keep an undo copy, so nothing was changed. Save a backup file and free some space.")}const before=VC.mine,m=vcMerge(pendR.C);if(m.error)return bkMsg(m.error+" Nothing was restored.");const w=writeData(pendR);pendR=null;if(w!=="ok"){VC.mine=before;vcSave();return bkMsg(FAILMSG[w])}render();bkMsg("Restored. Check Home and Progress.")}
+ if(b.dataset.x==="yes"&&pendR){try{localStorage.setItem("tgUndo",JSON.stringify({P,M,F,L:FLL}))}catch(x){return bkMsg("Could not keep an undo copy, so nothing was changed. Save a backup file and free some space.")}let raw;try{raw=localStorage.getItem("lm_vc")}catch(x){return bkMsg("Could not read your cards, so nothing was restored.")}const before=VC.mine,m=vcMerge(pendR.C);if(m.error)return bkMsg(m.error+" Nothing was restored.");const w=writeData(pendR);pendR=null;if(w!=="ok"){if(!m.added||undoCards(raw)){VC.mine=before;return bkMsg(FAILMSG[w])}return bkMsg((w==="rolled"?"Saving failed. Your progress is unchanged.":FAILMSG[w])+" However, "+m.added+" new photo card(s) from the backup were saved and could not be removed. Your earlier cards are still there. You can delete the new ones in Visuals, Cards, My cards.")}render();bkMsg("Restored. Check Home and Progress.")}
  if(b.dataset.x==="notes"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete all tile notes";return}Object.keys(M).forEach(i=>delete M[i].n);saveM();b.textContent="Tile notes deleted";delete b.dataset.sure}
  if(b.dataset.x==="del"){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete Toolkit details";return}Object.keys(FLL).forEach(k=>{if(TK[k.split(":")[0]]||k.startsWith("me:"))delete FLL[k]});saveL();b.textContent="Toolkit details deleted";delete b.dataset.sure}});
 function summary(){let t="Autism Learning Map progress ("+today()+")\n";
