@@ -25,3 +25,15 @@ Real phones, Safari/iOS printing, screen readers, 200% zoom, emoji on other plat
 
 ## Commit summary
 Validate card imports, include cards in backup, fix card printing and keyboard focus.
+
+## Feedback review (cache v36)
+
+| Finding | Status | Test result (headless Chromium, 320px) |
+|---|---|---|
+| Browser details added without consent in the app | Partly confirmed (GitHub showed them before submit), fixed: visible, off by default | Off and on: issue URL and copied text checked |
+| Draft kept only in memory | Not changed: survives close, reopen and navigation; lost on reload | Close/reopen passed |
+| "Level 2 opens the next skills" | Confirmed, wording fixed | Text only |
+| Long Hindi report: GitHub returned 500 (found in this review) | Fixed: links over 6000 characters are not opened | Blocked and allowed cases passed; GitHub checked logged out only |
+
+Keyboard: Enter opens, Tab reaches all controls, Escape closes and focus returns. Back closes the dialog.
+Not tested: real phones, Safari, screen readers, logged-in submission.
