@@ -15,7 +15,7 @@ Install:
 - Desktop (Chrome/Edge): install icon in the address bar.
 
 After the first visit it works offline. Progress levels are saved on that device and browser only.
-This package uses cache learning-map-v34. Only when you ship further changes, bump CACHE in sw.js to v35.
+This package uses cache learning-map-v39. Only when you ship further changes, bump CACHE in sw.js to v40.
 
 Updates: when you upload new files, people who already installed the app see an
 "Update available. Tap to refresh." bar at the top. Bump the CACHE name in sw.js each time.
