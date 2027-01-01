@@ -41,7 +41,7 @@ function vcPage(){const m=vcMode,btn=(a,t,on)=>'<button class="rbtn'+(on?' on':'
  +'<div class="noprint">'+(m==="print"?btn("print","Print "+vcSel.size+(vcSel.size===1?" card":" cards")):"")+(m==="ft"||m==="sched"?btn("print","Print board")+btn("clear","Clear"):"")
  +(m==="edit"?'<p><input id="vcName" placeholder="Word, e.g. Nani" maxlength="30"> <label class="rbtn">Choose photo<input type="file" accept="image/*" id="vcPhoto" hidden></label></p><p>'+btn("export","Save my cards to a file")+' <label class="rbtn">Load from file<input type="file" accept=".json" id="vcLoad" hidden></label></p>':"")
  +Object.entries(vcGroups()).filter(g=>m!=="edit"||g[0]==="My cards").map(([g,l])=>'<h2>'+g+'</h2><div class="vc-grid">'+l.map(c=>'<button class="vc-card'+(m==="print"&&vcSel.has(c.id)?' sel':'')+'" data-card="'+esc(c.id)+'"'+(m==="print"?' aria-pressed="'+vcSel.has(c.id)+'"':'')+'>'+vcFace(c)+'</button>').join("")+'</div>').join("")+'</div>'}
-function redraw(html){const y=scrollY,a=document.activeElement,key=a&&["data-card","data-vc","data-sq","data-i"].filter(k=>a.hasAttribute(k)).map(k=>"["+k+'="'+CSS.escape(a.getAttribute(k))+'"]').join("");app.innerHTML=html;for(const n of app.children)n.style.animation='none';scrollTo(0,y);if(key)app.querySelector(key)?.focus({preventScroll:true})}
+function redraw(html){const y=scrollY,a=document.activeElement,key=a&&["data-card","data-vc","data-sq","data-i","data-sta","data-st","data-id"].filter(k=>a.hasAttribute(k)).map(k=>"["+k+'="'+CSS.escape(a.getAttribute(k))+'"]').join("");app.innerHTML=html;for(const n of app.children)n.style.animation='none';scrollTo(0,y);if(key)app.querySelector(key)?.focus({preventScroll:true})}
 const vcDraw=()=>redraw(vcPage());
 function vcBig(c){const d=document.createElement("button");d.className="vc-big noprint";d.innerHTML=vcFace(c)+'<small>Tap to close</small>';const from=document.activeElement;d.onclick=()=>{d.remove();from.focus()};d.onkeydown=e=>{if(e.key==="Escape")d.click();if(e.key==="Tab")e.preventDefault()};document.body.appendChild(d);d.focus()}
 addEventListener("hashchange",()=>document.querySelector(".vc-big")?.remove());
@@ -80,5 +80,5 @@ document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];if
    const list=vcCheck(data);if(typeof list==="string")return alert(list+" Nothing was changed.");
    const r=vcMerge(list);alert(r.error||("Added "+r.added+" card(s). "+(list.length-r.added)+" already on this device."));vcDraw()})}});
 
-document.addEventListener("change",e=>{if(!e.target.matches(".sqsel"))return;const b=document.createElement("button");b.dataset.sq=e.target.value;document.body.append(b);b.click();b.remove()});
+document.addEventListener("change",e=>{if(!e.target.matches(".sqsel"))return;const b=document.createElement("button");b.dataset.sq=e.target.value;document.body.append(b);b.click();b.remove();app.querySelector(".sqsel")?.focus({preventScroll:true})});
 

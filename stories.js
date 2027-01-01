@@ -25,7 +25,7 @@ let stN=0,stCur="";
 function stPage(i){stSync();if(!STY[i])return stHome();if(stCur!==i){stCur=i;stN=0}const s=STY[i],p=s[stN+1],last=s.length-2,n=me("name").trim();
  const title=(n?esc(n)+': ':'')+s[0];
  return '<div class="st-print"><h2>'+title+'</h2><div class="st-grid">'+s.slice(1).map((c,x)=>'<div><span>'+c[0]+'</span><p>'+(x+1)+'. '+c[1]+'</p></div>').join("")+'</div></div><div class="row st-read noprint"><h2><h2>'+(n?esc(n)+': ':'')+s[0]+'</h2><div class="st-pic" aria-hidden="true">'+p[0]+'</div><p class="st-text" aria-live="polite">'+p[1]+'</p><p class="mut">Page '+(stN+1)+' of '+(last+1)+'</p><div class="st-nav"><button class="rbtn" data-st="-1"'+(stN?'':' disabled')+'>Back</button><button class="rbtn" data-st="'+(stN<last?1:0)+'">'+(stN<last?'Next':'Read again')+'</button></div></div><p class="noprint"><button class="rbtn" data-stprint>Print this story</button></p>'}
-document.addEventListener("click",e=>{if(e.target.closest("[data-stprint]")){window.print();return}const b=e.target.closest("[data-st]");if(!b||b.disabled)return;const d=+b.dataset.st;stN=d?stN+d:0;app.innerHTML=stPage(stCur)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-stprint]")){window.print();return}const b=e.target.closest("[data-st]");if(!b||b.disabled)return;const d=+b.dataset.st;stN=d?stN+d:0;redraw(stPage(stCur));if(!app.contains(document.activeElement))app.querySelector(".st-nav button:not([disabled]):last-child")?.focus({preventScroll:true})});
 
 /* My stories: parent writes the request, their own AI writes the text, pasted back here. No AI in the app. */
 const MYK="lm_st";
@@ -44,7 +44,15 @@ function sqSync(){if(!sqBase)sqBase=SQ.length;SQ.length=sqBase;let n="";try{n=me
 function sqMine(){const id=SQ[sqN][2];if(stF&&stF.kind==="steps")return stForm();
  return '<p class="noprint st-btns"><button class="rbtn" data-sta="new">＋ Make my own steps</button>'+(id?'<button class="rbtn" data-sta="edit" data-id="'+id+'">Edit</button><button class="rbtn" data-sta="del" data-id="'+id+'">'+(stDel===id?"Tap again to delete":"Delete")+'</button>':'')+'</p>'}
 function stStore(list){try{localStorage.setItem(MYK,JSON.stringify(list))}catch(x){return false}MY=list;stSync();return true}
-function stMerge(list){if(!Array.isArray(list))return;const add=list.filter(s=>stOk(s)&&!MY.some(m=>m.id===s.id));if(add.length)stStore(MY.concat(add).slice(0,30))}
+/* Checks the stories in a backup. Returns the list, or a message if anything is wrong. */
+function stCheck(list){if(!Array.isArray(list)||list.length>30)return"The stories in this backup are not valid.";
+ const short=(v,n)=>v===undefined||typeof v==="string"&&v.length<=n;
+ const ok=s=>stOk(s)&&(s.kind===undefined||s.kind===""||s.kind==="steps")&&short(s.title,200)&&short(s.sit,500)&&short(s.desc,1000)&&short(s.age,40)&&short(s.lang,40)&&s.pages.every(p=>p[0].length<=32&&p[1].length<=500);
+ return list.every(ok)?list.filter((s,i)=>list.findIndex(x=>x.id===s.id)===i):"A story or routine in this backup is damaged or too big."}
+/* Adds backup stories. Items already here are kept. */
+function stMerge(list){const fresh=list.filter(s=>!MY.some(m=>m.id===s.id)),add=fresh.slice(0,Math.max(0,30-MY.length));
+ if(add.length&&!stStore(MY.concat(add)))return{error:"Your stories could not be saved. Storage may be full."};
+ return{added:add.length,skipped:fresh.length-add.length}}
 function stParse(raw){let title="";const pages=[];
  String(raw).split(/\r?\n/).forEach(l=>{l=l.replace(/\*\*|`/g,"").trim();const t=l.match(/^#*\s*title\s*:\s*(.+)/i);if(t){title=t[1];return}
   const c=l.split("|").map(v=>v.trim()).filter(Boolean);if(c.length<2||/^[-: ]+$/.test(c[0]))return;
@@ -57,14 +65,13 @@ function stForm(){const f=stF,q=f.kind==="steps",inp=(k,l,h,m)=>'<label>'+l+'<in
  +'<label>Description (optional)<textarea data-stf="desc" rows="3" maxlength="300" placeholder="What happens, what is hard, and what helps?">'+esc(f.desc)+'</textarea></label><p class="mut">Don’t include names, school or address. What you type here goes to the AI service you choose.</p>'
  +inp("age","Age","6",10)+inp("lang","Language","English",20)
  +'<p><b>1. Ask your AI</b></p><div class="st-btns"><button class="rbtn" data-sta="claude">Ask Claude</button><button class="rbtn" data-sta="google">Ask Google AI</button><button class="rbtn" data-sta="copy">Copy prompt</button></div>'
- +'<p><b>2. Paste the reply here</b></p><textarea data-stf="text" rows="8" aria-label="Reply text" placeholder="'+(q?'TITLE: Washing hands&#10;🚰 | Turn on the tap':'TITLE: Getting a haircut&#10;💇 | Sometimes my hair gets long.')+'">'+esc(f.text)+'</textarea><p class="mut">Read every line before saving. You can change it, or type your own as: picture | sentence</p>'
+ +'<p><b>2. Paste the reply here</b></p><textarea data-stf="text" rows="8" aria-label="Reply text" placeholder="'+(q?'TITLE: Washing hands&#10;🚰 | Turn on the tap':'TITLE: Getting a haircut&#10;💇 | Sometimes my hair gets long.')+'">'+esc(f.text)+'</textarea><p class="mut">AI can be wrong. Check every line before you save it or show your child. You can change it, or type your own as: picture | sentence</p>'
  +'<p class="st-msg" role="status">'+esc(f.msg)+'</p><div class="st-btns"><button class="rbtn" data-sta="save">Save</button><button class="rbtn" data-sta="cancel">Cancel</button></div></div>'}
 function stMine(){stSync();return (stF&&stF.kind!=="steps"?stForm():'<p><button class="rbtn" data-sta="new">＋ Make my own story</button></p>')
  +(MY.some(s=>s.kind!=="steps")?'<h3>My stories</h3>'+MY.filter(s=>s.kind!=="steps").map(s=>'<div class="st-mine"><a href="#story-'+s.id+'"><span aria-hidden="true">'+STY[s.id][1][0]+'</span> '+STY[s.id][0]+'</a><button class="rbtn" data-sta="edit" data-id="'+s.id+'">Edit</button><button class="rbtn" data-sta="del" data-id="'+s.id+'">'+(stDel===s.id?"Tap again to delete":"Delete")+'</button></div>').join("")+'<h3>Ready-made</h3>':'')}
-const stDraw=()=>{if(isSt())redraw(sqPage());else app.innerHTML=visPivot("STORIES")+stHome()};
+const stDraw=()=>redraw(isSt()?sqPage():visPivot("STORIES")+stHome());
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.stf;if(k&&stF)stF[k]=e.target.value});
 document.addEventListener("click",e=>{
- if(e.target.closest('[data-x="yes"]')&&pendR)stMerge(pendR.S);
  const b=e.target.closest("[data-sta]");if(!b)return;const a=b.dataset.sta,id=b.dataset.id;
  if(a!=="del")stDel="";
  if(a==="new")stF={kind:isSt()?"steps":"",id:"",sit:"",desc:"",age:"6",lang:"English",text:"",msg:""};
@@ -81,5 +88,7 @@ document.addEventListener("click",e=>{
   else{const q=stPrompt();
    if(a==="copy"){const done=()=>{if(stF){stF.msg="Prompt copied. Paste it into your AI.";stDraw()}},fail=()=>{if(stF){stF.msg="Copy this prompt:\n"+q;stDraw()}};navigator.clipboard?navigator.clipboard.writeText(q).then(done,fail):fail();return}
    window.open((a==="claude"?"https://claude.ai/new?q=":"https://www.google.com/search?udm=50&q=")+encodeURIComponent(q),"_blank","noopener");stF.msg="When the reply is ready, copy it and paste it below."}}
- stDraw()});
+ stDraw();
+ if(a==="new"||a==="edit")app.querySelector(".st-form input")?.focus();
+ else if(!app.contains(document.activeElement))app.querySelector('[data-sta="new"]')?.focus({preventScroll:true})});
 stSync();

@@ -37,3 +37,29 @@ Validate card imports, include cards in backup, fix card printing and keyboard f
 
 Keyboard: Enter opens, Tab reaches all controls, Escape closes and focus returns. Back closes the dialog.
 Not tested: real phones, Safari, screen readers, logged-in submission.
+
+## Stories, routines and navigation review (baseline 7a44513, cache v39)
+
+Fixes released in cache v40.
+
+| ID | Finding | Verdict | Severity | File, function | Reproduce (old code) | Fix | Result |
+|----|---------|---------|----------|----------------|----------------------|-----|--------|
+| S1 | Stories merged before progress was restored | Confirmed | High | stories.js click listener, `stMerge`; index.html restore handler | Restore a backup with a new story, make the `tg1` write fail: the story stays in `lm_st` | Stories merge inside the guarded flow and roll back with cards | Pass |
+| S2 | Story write failure ignored | Confirmed | Medium | `stMerge` | Make the `lm_st` write fail: progress restored, no warning | Nothing is restored; message says so | Pass |
+| S3 | Backup stories not size or type checked; duplicate IDs added twice; 30 limit silent | Confirmed | Medium | `stOk`, `stMerge` | Restore a 5000-character title, a numeric `sit`, or the same ID twice | `stCheck` rejects the whole file, removes duplicates; skipped items are reported | Pass |
+| S4 | Older backups without stories | Rejected | - | restore | Restore a file without `S` | None needed | Pass |
+| S5 | Caregiver review reminder | Partly confirmed: "Read every line before saving" existed | Low | `stForm` | Open the story form | Now says AI can be wrong; check before saving or showing the child | Text only |
+| U1 | Keyboard focus lost in story and routine screens | Confirmed | Medium | `stDraw`, story page, cards.js `redraw`, routine picker | Press Enter on Save, Delete or Next; focus returns to the page body | Focus is kept or moved to the next control | Pass |
+| U2 | Back from a sibling tab goes Home | Design trade-off, unchanged | - | index.html `go` | Home > Visuals > Steps > Back | None | Behaviour confirmed |
+| U3 | Restore message named the removed Progress tab | Confirmed | Low | index.html restore handler | Restore a backup | Says "Home and My child" | Text only |
+| U4 | 320px layout, offline, navigation links | No defect found | - | - | `tests/ux.py` | None | Pass |
+
+Tests: `python3 tests/restore_stories.py` (15 checks) and `python3 tests/ux.py` (22 checks), headless Chromium.
+
+`tests/restore_rollback.py`, cited above, is not in the repository.
+
+Not changed: if `lm_st` is unreadable at start-up, the next save replaces it (low, needs already damaged storage). "Undo last restore" does not remove added stories, the same as cards. If the app closes during a restore, added cards and stories stay.
+
+Not tested: real phones, Safari, screen readers, printing.
+
+Critical/high code review closed.
