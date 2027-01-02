@@ -1248,7 +1248,12 @@ try{if(!history.state){const h=location.hash;
  if(h&&h!=="#"){history.replaceState({d:0},"",baseUrl());history.pushState({d:1},"",h)}
  else history.replaceState({d:0},"")}}catch(x){}
 route(false);
-</script><script>
+</script><style>.cw-page{break-after:page}.cw-row{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}.cw-box{border:2px solid #555;border-radius:3mm;height:50mm;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.cw-em{line-height:1.1}.cw-b{font-size:25mm}.cw-s{font-size:9mm}.cw-many{display:flex;flex-wrap:wrap;justify-content:center;max-width:60mm}.cw-many i{font-style:normal;font-size:9mm;padding:0 1mm}
+.cw-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:5mm}.sheet .cw-cards .cd{min-height:36mm;display:grid;place-items:center}.cw-cards .cw-b{font-size:22mm}.cw-cards .cw-many i{font-size:6mm}
+@media print{#app,#app *{animation:none!important;opacity:1!important}}.cw-match{display:flex;justify-content:space-between;align-items:center;height:32mm;font-size:8mm}.cw-sum{min-height:60mm;border-bottom:1px solid #999;padding:5mm 0;font-size:6mm;text-align:center}.pk{font-size:12pt;line-height:1.7;padding-left:6mm}.pk-two{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:3mm}.pk-two .cw-row{gap:1mm;margin:0;border:1px dashed #888;padding:1mm}.pk-two .cw-box{height:44mm;border:0}.pk-t{width:100%;border-collapse:collapse;margin-top:5mm}.pk-t td,.pk-t th{border:1px solid #555;height:16mm;padding:2mm}.ls-pic{font-size:40px;text-align:center}.ls-big{font-size:1.4rem;text-align:center}.ls-plate{height:44mm;border:3px solid #555;border-radius:50px;background:#fff;font-size:30px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:8px}.ls-hit{border-color:#15803d;border-width:6px}@media screen{#ls-print{display:none}.ls-on .sheet{zoom:.45}}#app:has(.ls-on),#app:has(.ls-on) *{animation:none!important;transition:none!important}@media(max-width:600px){.cw-cards{grid-template-columns:repeat(2,1fr)}}@media print{.cw-page:last-child{break-after:auto}.sheet.cw-page{min-height:0}.cw-cards{grid-template-columns:repeat(4,1fr)}}</style>
+<script src="concepts.js"></script>
+<script>
 if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(reg=>{
  const show=w=>{const b=document.getElementById("upd");if(!b)return;b.hidden=false;b.onclick=()=>{b.textContent="Updating...";w.postMessage("SKIP_WAITING")}};
  if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
